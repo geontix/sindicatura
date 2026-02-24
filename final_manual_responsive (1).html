@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cédulas Ciudadanas + Tickets — H. Ayuntamiento de Coatzacoalcos 2026-2029</title>
+
+<style>
+:root {
+  --guinda: #7B1E3B;
+  --guinda-d: #5C1530;
+  --guinda-l: #A03055;
+  --guinda-xl: #F2E0E7;
+  --guinda-xxl: #F9F0F3;
+  --gold: #C9A227;
+  --gold-d: #A88420;
+  --gray: #555;
+  --ltgray: #E8ECF0;
+  --border: #D4B8C2;
+  --bg: #F7F4F5;
+  --red: #C0392B;
+  --green: #27AE60;
+  --white: #FFF;
+  --paper: #FAFBFD;
+  --text: #2D2D2D;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',-apple-system,system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+#toast {
+  position:fixed; top:16px; left:50%; transform:translateX(-50%) translateY(-80px);
+  padding:10px 28px; border-radius:10px; font-size:13px; font-weight:600; color:var(--white);
+  box-shadow:0 8px 30px rgba(0,0,0,.2); z-index:9999; transition:transform .35s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;
+}
+#toast.show { transform:translateX(-50%) translateY(0); }
+#toast.ok { background:var(--green); }
+#toast.err { background:var(--red); }
+
+/* ─── Header ─── */
+.top-bar { background:linear-gradient(135deg,var(--guinda-d),var(--guinda)); padding:10px 20px; box-shadow:0 4px 20px rgba(123,30,59,.2); }
+.top-inner { max-width:980px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.top-logo { height:44px; border-radius:4px; }
+.top-inner .sub { color:rgba(255,255,255,.7); font-size:10px; }
+.badge { background:rgba(255,255,255,.12); padding:5px 12px; border-radius:8px; display:flex; align-items:center; gap:8px; font-size:11px; }
+.badge .dot { width:7px; height:7px; border-radius:50%; background:var(--green); display:inline-block; }
+.badge span { color:rgba(255,255,255,.6); }
+.badge .mesa-tag { color:var(--gold); font-weight:700; }
+.badge .sep { color:rgba(255,255,255,.2); }
+.nav-btns { display:flex; gap:4px; }
+.nav-btn { padding:6px 14px; border-radius:7px; border:none; font-size:11.5px; font-weight:600; cursor:pointer; transition:all .2s; }
+.nav-btn.active { background:var(--gold); color:var(--guinda-d); }
+.nav-btn:not(.active) { background:rgba(255,255,255,.1); color:rgba(255,255,255,.65); }
+.nav-btn.sm { padding:6px 10px; font-size:10.5px; background:rgba(255,255,255,.06); color:rgba(255,255,255,.4); }
+
+/* ─── Responsive Menu ─── */
+.nav-toggle{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:7px 10px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.10);
+  color:rgba(255,255,255,.85);
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.nav-toggle b{ color:var(--gold); font-weight:900; }
+.nav-shell{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+.nav-badges{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+
+/* Tablets: permite que el menú baje de línea sin romper layout */
+@media (max-width: 860px){
+  .top-inner{ align-items:flex-start; }
+  .nav-btns{ flex-wrap:wrap; justify-content:flex-end; }
+}
+
+/* Celulares: menú tipo desplegable */
+@media (max-width: 640px){
+  .nav-shell{ width:100%; }
+  .nav-badges{ flex:1; }
+  .nav-toggle{ display:inline-flex; }
+  .nav-btns{
+    display:none;
+    width:100%;
+    margin-top:6px;
+    padding:8px;
+    border-radius:12px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.14);
+    gap:6px;
+    flex-wrap:wrap;
+    justify-content:flex-start;
+  }
+  .nav-btns.open{ display:flex; }
+  .nav-btn{
+    flex:1 1 auto;
+    min-width:120px;
+    text-align:center;
+  }
+  .badge{ font-size:10.5px; }
+  .top-logo{ height:38px; }
+}
+
+
+.container { max-width:980px; margin:0 auto; padding:14px 20px; }
+
+/* ─── Setup ─── */
+.setup-bg { min-height:100vh; background:linear-gradient(135deg,var(--guinda-d) 0%,var(--guinda) 50%,var(--guinda-l) 100%); display:flex; align-items:center; justify-content:center; padding:20px; }
+.setup-card { background:var(--white); border-radius:16px; padding:44px 36px; max-width:460px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,.3); text-align:center; }
+.setup-icon { width:80px; margin:0 auto 16px; }
+.setup-icon img { width:100%; border-radius:8px; }
+.setup-card h1 { color:var(--guinda); font-size:20px; font-family:Georgia,serif; margin-bottom:4px; }
+.setup-card .tagline { color:var(--guinda-l); font-size:12.5px; margin-bottom:4px; }
+.setup-card .sub { color:var(--gray); font-size:11px; font-style:italic; margin-bottom:28px; }
+.mesa-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:20px; }
+.mesa-btn { padding:16px 0; border-radius:10px; border:2px solid var(--ltgray); background:var(--white); color:var(--gray); font-size:22px; font-weight:700; cursor:pointer; transition:all .15s; text-align:center; }
+.mesa-btn:hover { border-color:var(--guinda-l); }
+.mesa-btn.sel { border-color:var(--guinda); background:var(--guinda-xl); color:var(--guinda); }
+.mesa-btn small { display:block; font-size:10px; font-weight:500; margin-top:2px; }
+.setup-hint { font-size:11px; color:var(--gray); margin-bottom:20px; text-align:left; }
+.btn-start { width:100%; padding:14px; border-radius:10px; border:none; font-size:15px; font-weight:700; cursor:pointer; transition:all .3s; }
+.btn-start.ready { background:linear-gradient(135deg,var(--guinda),var(--guinda-l)); color:var(--white); box-shadow:0 4px 15px rgba(123,30,59,.3); }
+.btn-start.disabled { background:var(--ltgray); color:var(--gray); cursor:not-allowed; }
+
+/* ─── Cards ─── */
+.card { background:var(--white); border-radius:10px; padding:14px; margin-bottom:10px; border:1px solid var(--border); box-shadow:0 1px 4px rgba(123,30,59,.04); }
+
+/* ─── Section headers ─── */
+.sec-head { background:linear-gradient(135deg,var(--guinda),var(--guinda-d)); padding:9px 14px; border-radius:8px; margin-bottom:10px; display:flex; align-items:center; gap:9px; border-left:4px solid var(--gold); }
+.sec-head .icon { font-size:16px; }
+.sec-head .num { color:var(--gold); font-weight:700; font-size:13.5px; }
+.sec-head .txt { color:var(--white); font-weight:600; font-size:13px; }
+
+/* ─── Form ─── */
+.field label { display:block; font-size:10.5px; font-weight:600; color:var(--guinda); margin-bottom:3px; text-transform:uppercase; letter-spacing:.4px; }
+.inp, .ta, select.inp { width:100%; padding:8px 12px; border-radius:6px; border:1.5px solid var(--border); font-size:13px; color:var(--text); background:var(--white); outline:none; font-family:inherit; transition:border-color .2s,box-shadow .2s; }
+.inp:focus, .ta:focus { border-color:var(--guinda); box-shadow:0 0 0 3px rgba(123,30,59,.08); }
+.ta { resize:vertical; min-height:56px; }
+.inp-fixed { width:100%; padding:8px 12px; border-radius:6px; border:1.5px solid var(--border); font-size:13px; color:var(--guinda); background:var(--guinda-xxl); font-family:inherit; font-weight:600; }
+
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; }
+.span2 { grid-column:span 2; }
+
+.prog-btns { display:flex; gap:7px; flex-wrap:wrap; }
+.prog-btn { padding:7px 16px; border-radius:8px; border:2px solid var(--ltgray); background:var(--white); color:var(--gray); font-size:12px; font-weight:600; cursor:pointer; transition:all .12s; }
+.prog-btn.sel { border-color:var(--guinda); background:var(--guinda-xl); color:var(--guinda); }
+
+.chk-row { display:flex; align-items:center; gap:7px; padding:3.5px 0; cursor:pointer; font-size:12.5px; color:var(--gray); }
+.chk-row.on { color:var(--guinda); }
+.chk-box { width:17px; height:17px; border-radius:4px; border:2px solid var(--border); background:var(--white); display:flex; align-items:center; justify-content:center; color:var(--white); font-size:11px; font-weight:700; flex-shrink:0; transition:all .12s; }
+.chk-box.on { border-color:var(--guinda); background:var(--guinda); }
+.chk-grp-title { font-size:10.5px; font-weight:700; color:var(--guinda-l); margin-bottom:5px; text-transform:uppercase; }
+
+.det-box { background:var(--guinda-xxl); border-radius:8px; overflow:hidden; margin-bottom:7px; border:1px solid var(--border); }
+.det-head { padding:5px 11px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:5px; }
+.det-head .n { color:var(--gold); font-weight:700; font-size:13.5px; }
+.det-head .t { color:var(--guinda); font-weight:600; font-size:11.5px; }
+.det-body { padding:7px; }
+
+.actions { display:flex; gap:8px; margin-bottom:20px; }
+.btn-save { flex:1; padding:13px; border-radius:10px; border:none; background:linear-gradient(135deg,var(--green),#2ECC71); color:var(--white); font-size:14.5px; font-weight:700; cursor:pointer; box-shadow:0 4px 15px rgba(39,174,96,.3); transition:all .2s; }
+.btn-save:disabled { background:var(--ltgray); color:var(--gray); box-shadow:none; cursor:wait; }
+.btn-clear { padding:13px 22px; border-radius:10px; border:2px solid var(--border); background:var(--white); color:var(--gray); font-size:12.5px; font-weight:600; cursor:pointer; }
+
+.folio-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.folio-bar .folio { font-size:14px; font-weight:700; color:var(--guinda); font-family:'Courier New',monospace; }
+.folio-bar .date { font-size:11.5px; color:var(--gray); }
+
+.last-saved { background:#E8F5E9; border-radius:8px; padding:8px 14px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; border:1px solid #A5D6A7; }
+.last-saved span { font-size:11.5px; color:#2E7D32; }
+.last-saved b { font-weight:700; }
+.btn-reprint { padding:4px 12px; border-radius:5px; border:none; background:#43A047; color:var(--white); font-size:10.5px; cursor:pointer; font-weight:600; }
+
+/* ─── Records ─── */
+.search-bar { display:flex; gap:8px; margin-bottom:12px; align-items:center; }
+.search-wrap { flex:1; position:relative; }
+.search-wrap input { width:100%; padding:9px 12px 9px 34px; border-radius:8px; border:1.5px solid var(--border); font-size:12.5px; outline:none; font-family:inherit; }
+.search-wrap input:focus { border-color:var(--guinda); }
+.search-wrap .ico { position:absolute; left:11px; top:50%; transform:translateY(-50%); font-size:13px; color:var(--gray); }
+.count-badge { background:var(--white); padding:7px 14px; border-radius:8px; border:1px solid var(--border); font-size:11.5px; color:var(--guinda); font-weight:600; }
+
+.rec-card { background:var(--white); border-radius:10px; padding:10px 14px; border:1px solid var(--border); box-shadow:0 1px 4px rgba(0,0,0,.04); display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+.rec-mesa { width:38px; height:38px; border-radius:8px; background:var(--guinda-xl); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:10.5px; font-weight:700; color:var(--guinda); }
+.rec-info { flex:1; min-width:0; }
+.rec-name { font-size:12px; font-weight:700; color:var(--guinda); }
+.rec-tag { font-size:9.5px; background:var(--guinda-xxl); padding:1px 7px; border-radius:10px; color:var(--guinda-l); font-weight:600; margin-left:7px; border:1px solid rgba(0,0,0,.03); }
+.rec-meta { font-size:10.5px; color:var(--gray); margin-top:1.5px; }
+.rec-folio { font-family:monospace; font-weight:600; color:var(--guinda); }
+.rec-sep { margin:0 5px; color:var(--border); }
+.rec-btns { display:flex; gap:4px; }
+.btn-view { padding:5px 10px; border-radius:5px; border:1px solid var(--border); background:var(--white); font-size:10.5px; cursor:pointer; color:var(--gray); }
+.btn-edit { padding:5px 10px; border-radius:5px; border:1px solid var(--border); background:var(--guinda-xxl); font-size:10.5px; cursor:pointer; color:var(--guinda); font-weight:700; }
+.btn-del { padding:5px 10px; border-radius:5px; border:1px solid #E6B0AA; background:#FDEDEC; font-size:10.5px; cursor:pointer; color:#922B21; font-weight:700; }
+.btn-print { padding:5px 10px; border-radius:5px; border:none; background:var(--guinda); color:var(--white); font-size:10.5px; cursor:pointer; font-weight:600; }
+.empty { text-align:center; padding:50px; color:var(--gray); }
+.empty .big { font-size:42px; margin-bottom:10px; }
+
+/* ─── Stats ─── */
+
+/* ─── Dashboard (Stats) extras ─── */
+.kpi-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+@media (max-width:860px){ .kpi-grid{ grid-template-columns:repeat(2,1fr);} }
+@media (max-width:520px){ .kpi-grid{ grid-template-columns:1fr;} }
+.kpi-card{ position:relative; overflow:hidden; }
+.kpi-card .kpi-title{ font-size:10px; letter-spacing:.5px; text-transform:uppercase; color:var(--gray); font-weight:800; }
+.kpi-card .kpi-big{ font-size:26px; font-weight:900; color:var(--guinda); margin-top:6px; line-height:1; }
+.kpi-card .kpi-sub{ font-size:10.5px; color:var(--gray); margin-top:6px; }
+.kpi-flag{ position:absolute; right:10px; top:10px; font-size:18px; opacity:.9; }
+.kpi-band{ position:absolute; inset:auto 0 0 0; height:6px; background:var(--ltgray); }
+.kpi-band > i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--guinda),var(--guinda-l)); }
+
+.split2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media (max-width:740px){ .split2{ grid-template-columns:1fr; } }
+.mini{ font-size:10.5px; color:var(--gray); }
+.hr-soft{ height:1px; background:var(--guinda-xxl); margin:10px 0; border:0; }
+
+.badge-mini{ display:inline-flex; align-items:center; gap:6px; padding:3px 8px; border-radius:999px; border:1px solid var(--border); background:var(--paper); font-size:10px; color:var(--guinda); font-weight:800; }
+.dot-r{ width:7px;height:7px;border-radius:50%; display:inline-block; background:var(--red); }
+.dot-y{ width:7px;height:7px;border-radius:50%; display:inline-block; background:var(--gold); }
+.dot-g{ width:7px;height:7px;border-radius:50%; display:inline-block; background:var(--green); }
+
+.spark{ display:flex; gap:4px; align-items:flex-end; height:44px; margin-top:8px; }
+.spark i{ display:block; width:100%; background:var(--guinda-xl); border-radius:6px 6px 2px 2px; position:relative; overflow:hidden; }
+.spark i b{ position:absolute; inset:auto 0 0 0; height:100%; background:linear-gradient(180deg,var(--guinda),var(--guinda-l)); opacity:.9; }
+.spark-lbl{ display:flex; justify-content:space-between; font-size:10px; color:var(--gray); margin-top:6px; }
+
+.score-row{ display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--guinda-xxl); }
+.score-row:last-child{ border-bottom:none; }
+.score-row .nm{ flex:1; min-width:0; font-size:11.5px; color:var(--text); }
+.score-row .sc{ font-weight:900; color:var(--guinda); font-size:11px; }
+.scorebar{ height:8px; background:var(--ltgray); border-radius:999px; overflow:hidden; flex:1.2; }
+.scorebar > i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--green),#7bdc9a); }
+
+.stat-grid { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+@media (max-width:640px){ .stat-grid{ grid-template-columns:1fr; } }
+.stat-kpi { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.stat-kpi .kpi-num { font-size:28px; font-weight:800; color:var(--guinda); line-height:1; }
+.stat-kpi .kpi-lbl { font-size:11px; color:var(--gray); margin-top:4px; }
+.stat-list { margin-top:8px; }
+.stat-row { display:flex; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid var(--guinda-xxl); }
+.stat-row:last-child{ border-bottom:none; }
+.stat-row .lbl { flex:1; font-size:11.5px; color:var(--text); min-width:0; }
+.stat-row .val { font-size:11px; font-weight:700; color:var(--guinda); }
+.bar { height:8px; background:var(--ltgray); border-radius:999px; overflow:hidden; flex:1.2; }
+.bar > i { display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--guinda),var(--guinda-l)); }
+.small-muted { font-size:10.5px; color:var(--gray); }
+.pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:10px; border:1px solid var(--border); background:var(--guinda-xxl); color:var(--guinda); font-weight:700; }
+
+/* ─── Modals ─── */
+.modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:1000; display:flex; align-items:center; justify-content:center; padding:16px; }
+.modal-bg.hidden { display:none; }
+.modal { background:var(--white); border-radius:14px; max-width:720px; width:100%; max-height:90vh; overflow:auto; box-shadow:0 20px 60px rgba(0,0,0,.3); }
+.modal-head { padding:14px 18px; border-bottom:1px solid var(--ltgray); display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; background:var(--white); border-radius:14px 14px 0 0; z-index:1; }
+.modal-folio { font-family:monospace; font-size:13.5px; font-weight:700; color:var(--guinda); }
+.modal-date { font-size:11px; color:var(--gray); margin-left:10px; }
+.modal-body { padding:18px; }
+.modal-row { display:flex; padding:5px 0; border-bottom:1px solid var(--guinda-xxl); }
+.modal-row:last-child { border-bottom:none; }
+.modal-lbl { width:160px; flex-shrink:0; font-size:11px; font-weight:600; color:var(--guinda); }
+.modal-val { font-size:11.5px; color:var(--gray); white-space:pre-wrap; }
+
+.export-content { padding:20px; }
+.export-info { background:var(--guinda-xxl); border-radius:8px; padding:12px; margin-bottom:14px; font-size:12px; color:var(--guinda); border:1px solid var(--guinda-xl); }
+.export-btns { display:flex; gap:8px; flex-wrap:wrap; }
+.btn-export { flex:1; padding:12px; border-radius:8px; border:2px solid var(--border); background:var(--white); cursor:pointer; text-align:center; transition:all .15s; min-width:140px; }
+.btn-export:hover { border-color:var(--guinda); background:var(--guinda-xxl); }
+.btn-export .ico { font-size:24px; display:block; margin-bottom:4px; }
+.btn-export .lbl { font-size:12px; font-weight:600; color:var(--guinda); }
+.btn-export .desc { font-size:10px; color:var(--gray); }
+
+.priv-row { display:flex; align-items:center; gap:7px; cursor:pointer; padding:7px 0; }
+.priv-box { width:19px; height:19px; border-radius:4px; border:2px solid var(--border); background:var(--white); display:flex; align-items:center; justify-content:center; color:var(--white); font-size:12px; font-weight:700; transition:all .12s; }
+.priv-box.on { border-color:var(--green); background:var(--green); }
+
+
+/* ─── Autocomplete: Colonias ─── */
+.ac-wrap { position:relative; }
+.ac-list { position:absolute; left:0; right:0; top:100%; margin-top:6px; background:var(--white); border:1.5px solid var(--border); border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,.12); max-height:260px; overflow:auto; z-index:1200; }
+.ac-head { padding:6px 10px; font-size:10px; font-weight:800; color:var(--guinda); background:var(--guinda-xxl); border-bottom:1px solid var(--border); text-transform:uppercase; letter-spacing:.4px; position:sticky; top:0; }
+.ac-item { padding:8px 10px; cursor:pointer; display:flex; align-items:flex-start; justify-content:space-between; gap:10px; font-size:12px; color:var(--text); }
+.ac-item:hover, .ac-item.hi { background:var(--guinda-xl); }
+.ac-item .t { font-size:10px; font-weight:700; color:var(--guinda-l); white-space:nowrap; }
+.ac-empty { padding:10px; font-size:11px; color:var(--gray); }
+
+@media (max-width:640px) {
+  .grid2 { grid-template-columns:1fr; }
+  .span2 { grid-column:span 1; }
+  .top-inner { flex-direction:column; align-items:flex-start; }
+}
+</style>
+</head>
+
+<body>
+<div id="toast"></div>
+<div id="app"></div>
+
+<script>
+/**
+ * 🔥 IMPORTANTE:
+ * Pega aquí tu LOGO_B64 original (base64), tal como lo traías:
+ * const LOGO_B64 = "data:image/jpeg;base64,/9j/4AAQSkZJRgA....";
+ */
+const LOGO_B64 = "PEGA_AQUI_TU_BASE64_COMPLETO";
+
+// =========================
+// Perfiles / roles (control local)
+// =========================
+// ⚠️ Nota: esto NO es seguridad real; es control de UI y permisos en un archivo local.
+// Cambia el PIN a uno interno.
+const ADMIN_PIN = "ADMIN-2026";
+
+function isAdmin(){ return state.role === "admin"; }
+function isMesa(){ return state.role === "mesa"; }
+function mesaLabel(m){ return `Mesa ${m}`; }
+
+// =========================
+// Catálogos
+// =========================
+const CATS_URB = [
+  "Regularización de vivienda / predio",
+  "Municipalización / entrega de fraccionamiento",
+  "Servicios públicos: Agua potable",
+  "Servicios públicos: Drenaje / alcantarillado",
+  "Servicios públicos: Alumbrado público",
+  "Servicios públicos: Pavimentación",
+];
+const CATS_LEG = [
+  "Asesoría legal: Materia Penal",
+  "Asesoría legal: Materia Civil",
+  "Asesoría legal: Materia Familiar",
+  "Gestión ante Fiscalía del Estado",
+  "Gestión ante Juzgados",
+  "Gestión ante otras instancias estatales/federales",
+];
+const PROGRAMAS = ["Lunes de Colonias", "Miércoles de Asesoría Legal", "Otro"];
+const HORARIO_FIJO = "JUE-VIE 12:00-18:00";
+
+
+
+const COLONIAS = [
+  { nombre: "AMPLIACION SANTA ROSA", tipo: "POPULAR" },
+  { nombre: "ADOLFO LOPEZ MATEOS", tipo: "POPULAR" },
+  { nombre: "BARRIO SAN JUAN", tipo: "POPULAR" },
+  { nombre: "BRISAS DEL GOLFO", tipo: "POPULAR" },
+  { nombre: "COATZACOALCOS", tipo: "POPULAR" },
+  { nombre: "CUAUHTEMOC", tipo: "POPULAR" },
+  { nombre: "CONSTITUYENTES", tipo: "POPULAR" },
+  { nombre: "DIVINA PROVIDENCIA", tipo: "POPULAR" },
+  { nombre: "ELECTRICISTAS", tipo: "POPULAR" },
+  { nombre: "ESPERANZA AZCON", tipo: "POPULAR" },
+  { nombre: "ELVIRA OCHOA", tipo: "POPULAR" },
+  { nombre: "EJIDAL", tipo: "POPULAR" },
+  { nombre: "EMPLEADOS MUNICIPALES", tipo: "POPULAR" },
+  { nombre: "FERTIMEX", tipo: "POPULAR" },
+  { nombre: "FRANCISCO VILLA", tipo: "POPULAR" },
+  { nombre: "GUADALUPANA", tipo: "POPULAR" },
+  { nombre: "INDEPENDENCIA", tipo: "POPULAR" },
+  { nombre: "LOMAS DE BARRILLAS", tipo: "POPULAR" },
+  { nombre: "MANANTIAL", tipo: "POPULAR" },
+  { nombre: "MIGUEL HIDALGO", tipo: "POPULAR" },
+  { nombre: "MORELOS", tipo: "POPULAR" },
+  { nombre: "NUEVA OBRERA", tipo: "POPULAR" },
+  { nombre: "NUEVA IMAGEN", tipo: "POPULAR" },
+  { nombre: "HEROE DE NACOZARI", tipo: "POPULAR" },
+  { nombre: "NUEVA CALZADAS", tipo: "POPULAR" },
+  { nombre: "PROGRESO Y PAZ", tipo: "POPULAR" },
+  { nombre: "PELOTEROS", tipo: "POPULAR" },
+  { nombre: "SANTA ISABEL III (PLAYEROS)", tipo: "POPULAR" },
+  { nombre: "PASO A DESNIVEL", tipo: "POPULAR" },
+  { nombre: "PRIMERO DE MAYO", tipo: "POPULAR" },
+  { nombre: "PARAISO", tipo: "POPULAR" },
+  { nombre: "SAN SILVERIO", tipo: "POPULAR" },
+  { nombre: "SANTA MARIA", tipo: "POPULAR" },
+  { nombre: "SOLIDARIDAD", tipo: "POPULAR" },
+  { nombre: "SECTOR POPULAR", tipo: "POPULAR" },
+  { nombre: "TIERRA NUEVA", tipo: "POPULAR" },
+  { nombre: "TRANSPORTISTAS", tipo: "POPULAR" },
+  { nombre: "TERESA MORALES", tipo: "POPULAR" },
+  { nombre: "TROPICO DE LA RIVERA", tipo: "POPULAR" },
+  { nombre: "VILLAS DEL SUR", tipo: "POPULAR" },
+  { nombre: "VILLAS DE LA RIVERA", tipo: "POPULAR" },
+  { nombre: "VERACRUZ", tipo: "POPULAR" },
+  { nombre: "PLAYA FLORESTA", tipo: "POPULAR" },
+  { nombre: "PREDIO SAN JOAQUIN", tipo: "POPULAR" },
+  { nombre: "ALLENDE UNZAGA, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "BELLAVISTA, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "CENTRO, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "ESCOLLERAS, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "EL FARO, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "EL OLVIDO, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "EJIDAL, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "VICENTE LOMBARDO TOLEDANO, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "LIBERTAD, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "MIRAMAR, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "NUEVA PAJARITOS, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "PESCADORES, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "AMPLIACION FERTIMEX", tipo: "POPULAR" },
+  { nombre: "LAS BARRILLAS", tipo: "POPULAR" },
+  { nombre: "CONGREGACION LAS BARRILLAS", tipo: "POPULAR" },
+  { nombre: "EJIDO COLORADO", tipo: "POPULAR" },
+  { nombre: "EJIDO GUILLERMO PRIETO", tipo: "POPULAR" },
+  { nombre: "EJIDO FRANCISCO VILLA", tipo: "POPULAR" },
+  { nombre: "EJIDO LA ESPERANZA", tipo: "POPULAR" },
+  { nombre: "EJIDO MANUEL ALMANZA", tipo: "POPULAR" },
+  { nombre: "EJIDO LA CANGREJERA 1", tipo: "POPULAR" },
+  { nombre: "EJIDO LA CANGREJERA 2", tipo: "POPULAR" },
+  { nombre: "EJIDO 5 DE MAYO", tipo: "POPULAR" },
+  { nombre: "CONGREGACION MUNDO NUEVO", tipo: "POPULAR" },
+  { nombre: "TERESA MORALES II", tipo: "POPULAR" },
+  { nombre: "FIDEL HERRERA BELTRÁN", tipo: "POPULAR" },
+  { nombre: "MAGISTERIO", tipo: "POPULAR" },
+  { nombre: "LA ESMERALDA DE LA ESPERANZA", tipo: "POPULAR" },
+  { nombre: "RANCHO ESCONDIDO", tipo: "POPULAR" },
+  { nombre: "AMPLIACIÓN DIVINA PROVIDENCIA", tipo: "POPULAR" },
+  { nombre: "CATEMACO", tipo: "POPULAR" },
+  { nombre: "LOS COMPADRES", tipo: "POPULAR" },
+  { nombre: "RIO CALZADAS II", tipo: "POPULAR" },
+  { nombre: "AMPLIACIÓN RIO CALZADAS", tipo: "POPULAR" },
+  { nombre: "LOMAS DEL BOSQUE", tipo: "POPULAR" },
+  { nombre: "AMPLIACIÓN SANTA MARÍA", tipo: "POPULAR" },
+  { nombre: "AMPLIACIÓN ADOLFO LÓPEZ MATEOS II", tipo: "POPULAR" },
+  { nombre: "FRATERNIDAD ANTORCHISTA", tipo: "POPULAR" },
+  { nombre: "ANDRÉS MANUEL LÓPEZ OBRADOR", tipo: "POPULAR" },
+  { nombre: "NUEVA JERUSALÉN, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "NUEVA ERA, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "COSTA AZUL, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "LA FAMILIA, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "LA ESPERANZA, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "EL MILAGRO, VILLA ALLENDE", tipo: "POPULAR" },
+  { nombre: "SAN MIGUEL, EJIDO COLORADO", tipo: "POPULAR" },
+  { nombre: "EL ROSARIO, EJIDO COLORADO", tipo: "POPULAR" },
+  { nombre: "LOS PESCADORES, EJIDO GUILLERMO PRIETO", tipo: "POPULAR" },
+  { nombre: "NUEVA ERA, CONGREGACIÓN BARRILLAS", tipo: "POPULAR" },
+  { nombre: "KILOMETRO 5", tipo: "POPULAR" },
+  { nombre: "KILOMETRO 8", tipo: "POPULAR" },
+  { nombre: "ALMENDROS", tipo: "INTERES SOCIAL" },
+  { nombre: "BRISAS DE COATZACOALCOS", tipo: "INTERES SOCIAL" },
+  { nombre: "BALCONES DEL MAR", tipo: "INTERES SOCIAL" },
+  { nombre: "CELANESE", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. SANTA CECILIA", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. LA VICTORIA", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. JARDINES DE CALIFORNIA", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. CIUDAD OLMECAS", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. SANTA MARIA", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. PUNTA DEL MAR", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. 24 DE OCTUBRE", tipo: "INTERES SOCIAL" },
+  { nombre: "FOVISSSTE I Y II", tipo: "INTERES SOCIAL" },
+  { nombre: "FOVISSSTE III", tipo: "INTERES SOCIAL" },
+  { nombre: "GAVIOTAS", tipo: "INTERES SOCIAL" },
+  { nombre: "IQUISA", tipo: "INTERES SOCIAL" },
+  { nombre: "PASEO LAS PALMAS", tipo: "INTERES SOCIAL" },
+  { nombre: "RANCHO ALEGRE I", tipo: "INTERES SOCIAL" },
+  { nombre: "RANCHO ALEGRE II", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACCIONAMIENTO SANTA ISABEL I Y II", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACCIONAMIENTO SANTA ISABEL III", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACCIONAMIENTO SANTA ISABEL IV", tipo: "INTERES SOCIAL" },
+  { nombre: "TESORO", tipo: "INTERES SOCIAL" },
+  { nombre: "TRIANGULO DEL TESORO", tipo: "INTERES SOCIAL" },
+  { nombre: "FONHAPO, VILLA ALLENDE", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. GAVILAN DE ALLENDE", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. MEDITERRANEO", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. LA ISLA", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. REAL CAMPESTRE I", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. REAL CAMPESTRE II", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. LOS VELEROS", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. PUERTO ESMERALDA", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. LOMAS DEL BOSQUE", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. ODNALOR", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. PARAÍSO LAS DUNAS", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. VILLAS SAN MARTIN", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. VILLAS SAN MARTIN, FASE SANTA MARTHA", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. VILLAS SAN MARTIN, FASE DOS", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. VILLAS SAN MARTIN, FASE SANTA FE", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. VILLAS SAN MARTIN, FASE GABRIEL", tipo: "INTERES SOCIAL" },
+  { nombre: "FRACC. ARENKE", tipo: "INTERES SOCIAL" },
+  { nombre: "AMERICAS", tipo: "MEDIO" },
+  { nombre: "BENITO JUAREZ NORTE", tipo: "MEDIO" },
+  { nombre: "BENITO JUAREZ SUR", tipo: "MEDIO" },
+  { nombre: "ESFZO. DE LOS HNOS DEL T.", tipo: "MEDIO" },
+  { nombre: "EMILIANO ZAPATA", tipo: "MEDIO" },
+  { nombre: "FRUTOS DE LA REVOLUCION", tipo: "MEDIO" },
+  { nombre: "GUADALUPE VICTORIA", tipo: "MEDIO" },
+  { nombre: "HACIENDA DE TIERRA NUEVA", tipo: "MEDIO" },
+  { nombre: "LUIS ECHEVERRIA ALVAREZ", tipo: "MEDIO" },
+  { nombre: "MANUEL AVILA CAMACHO", tipo: "MEDIO" },
+  { nombre: "PUERTO MEXICO", tipo: "MEDIO" },
+  { nombre: "PLAYA SOL", tipo: "MEDIO" },
+  { nombre: "PLAYA DE ORO", tipo: "MEDIO" },
+  { nombre: "PROCORO ALOR", tipo: "MEDIO" },
+  { nombre: "RAFAEL HERNANDEZ OCHOA", tipo: "MEDIO" },
+  { nombre: "TIERRA Y LIBERTAD", tipo: "MEDIO" },
+  { nombre: "20 DE NOVIEMBRE", tipo: "MEDIO" },
+  { nombre: "VISTALMAR", tipo: "MEDIO" },
+  { nombre: "CENTRO", tipo: "RESIDENCIAL" },
+  { nombre: "PETROLERA", tipo: "RESIDENCIAL" },
+  { nombre: "FRACC. LA JOLLA RESIDENCIAL", tipo: "RESIDENCIAL" },
+  { nombre: "FRACC. PARAISIO COATZACOALCOS", tipo: "RESIDENCIAL" },
+  { nombre: "FIDEL HERRERA BELTRÁN", tipo: "IRREGULAR" },
+  { nombre: "MAGISTERIO", tipo: "IRREGULAR" },
+  { nombre: "LA ESMERALDA DE LA ESPERANZA", tipo: "IRREGULAR" },
+  { nombre: "RANCHO ESCONDIDO", tipo: "IRREGULAR" },
+  { nombre: "AMPLIACIÓN DIVINA PROVIDENCIA", tipo: "IRREGULAR" },
+  { nombre: "CATEMACO", tipo: "IRREGULAR" },
+  { nombre: "LOS COMPADRES", tipo: "IRREGULAR" },
+  { nombre: "RIO CALZADAS II", tipo: "IRREGULAR" },
+  { nombre: "AMPLIACIÓN RIO CALZADAS", tipo: "IRREGULAR" },
+  { nombre: "SANTA MARÍA", tipo: "IRREGULAR" },
+  { nombre: "AMPLIACIÓN SANTA MARÍA", tipo: "IRREGULAR" },
+  { nombre: "AMPLIACIÓN ADOLFO LÓPEZ MATEOS II", tipo: "IRREGULAR" },
+  { nombre: "ANDRÉS MANUEL LÓPEZ OBRADOR", tipo: "IRREGULAR" },
+  { nombre: "PREDIO RUSTICO SAN JOAQUÍN", tipo: "IRREGULAR" },
+  { nombre: "VILLAS DE LA RIVERA", tipo: "IRREGULAR" },
+  { nombre: "NUEVA JERUSALÉN, VILLA ALLENDE", tipo: "IRREGULAR" },
+  { nombre: "NUEVA ERA, VILLA ALLENDE", tipo: "IRREGULAR" },
+  { nombre: "COSTA AZUL, VILLA ALLENDE", tipo: "IRREGULAR" },
+  { nombre: "LA FAMILIA, VILLA ALLENDE", tipo: "IRREGULAR" },
+  { nombre: "LA ESPERANZA, VILLA ALLENDE", tipo: "IRREGULAR" },
+  { nombre: "ALLENDE UNZAGA, VILLA ALLENDE", tipo: "IRREGULAR" },
+  { nombre: "EL MILAGRO, VILLA ALLENDE", tipo: "IRREGULAR" },
+  { nombre: "SAN MIGUEL, EJIDO COLORADO", tipo: "IRREGULAR" },
+  { nombre: "EL ROSARIO, EJIDO COLORADO", tipo: "IRREGULAR" },
+  { nombre: "LOS PESCADORES, EJIDO GUILLERMO PRIETO", tipo: "IRREGULAR" },
+  { nombre: "NUEVA ERA, CONGREGACIÓN BARRILLAS", tipo: "IRREGULAR" },
+  { nombre: "CONGREGACIÓN DE MUNDO NUEVO", tipo: "IRREGULAR" },
+  { nombre: "EMPLEADOS MUNICIPALES", tipo: "IRREGULAR" },
+  { nombre: "FRATERNIDAD ANTORCHISTA", tipo: "IRREGULAR" },
+  { nombre: "GUADALUPANA", tipo: "IRREGULAR" },
+  { nombre: "KM. 8", tipo: "IRREGULAR" },
+  { nombre: "FONHAPO, VILLA ALLENDE", tipo: "IRREGULAR" },
+  { nombre: "VERACRUZ", tipo: "IRREGULAR" },
+  { nombre: "LAS BARRILLAS (LE FALTAN UNAS ÁREAS A INVIVIENDA)", tipo: "IRREGULAR" },
+];
+const COLONIA_TIPO_ORDEN = ["POPULAR","INTERES SOCIAL","MEDIO","RESIDENCIAL","IRREGULAR"];
+// =========================
+// Tickets
+// =========================
+const TICKET_STATUS = ["Nuevo", "En proceso", "En espera", "Canalizado", "Resuelto", "Cerrado"];
+const TICKET_PRIORITY = ["Baja", "Media", "Alta", "Urgente"];
+
+// =========================
+// Catálogo de áreas (de tu organigrama)
+// =========================
+const AREAS_MUNICIPALES = [
+  { area: "Presidencia", titular: "DR. PEDRO MIGUEL ROSALDO GARCÍA" },
+  { area: "Secretaría del Ayuntamiento", titular: "LIC. MAIRA GUTIERREZ CRUZ" },
+  { area: "Tesorería Municipal", titular: "C.P. LUIS PÉREZ MEZA" },
+  { area: "Dirección de Innovación Gubernamental", titular: "DR. JORGE IVÁN ONTIVEROS JOSE" },
+  { area: "Dirección de Obras Públicas", titular: "ING. VICTOR EDUARDO ROMERO CANELA" },
+  { area: "Dirección de Servicios Municipales", titular: "ING. IRMA LEÓN ROSALDO" },
+  { area: "Dirección de Desarrollo Urbano y Medio Ambiente", titular: "ARQ. LUIS ENRIQUE HUERTA VALLEJO" },
+  { area: "Dirección de Seguridad Pública Municipal", titular: "CAPINTAN DE NAVIO I.M. PRCDTA. JOSE ALONSO CRUZ RAMIREZ" },
+  { area: "Dirección de Desarrollo Social", titular: "MTRA. MARÍA SANDRA COLLINS CORONEL" },
+  { area: "Dirección de Educación", titular: "L.E.P. ALEXANDER LÓPEZ ORTEGA" },
+  { area: "Dirección de Salud Pública Municipal", titular: "DRA. LILI DEL CARMEN DE LOS SANTOS SEVILLA" },
+  { area: "Dirección de Desarrollo Económico", titular: "C. ROQUE EMILIO LEMARROY RICO" },
+  { area: "Dirección de Protección Civil", titular: "LIC. DAVID ESPONDA CRUZ" },
+  { area: "CMAS", titular: "ING. ANA BERTHA HERNÁNDEZ" },
+  { area: "DIF Municipal", titular: "LIC. MIRNA GARCÍA ÁVALOS" },
+  { area: "Instituto Municipal de la Mujer (IMM)", titular: "LIC. KATIA JUDIHT CARRILLO CERVANTES" },
+  { area: "Unidad de Transparencia", titular: "LIC. NANCY MARIA CRUZ HERNANDEZ" },
+  { area: "Coordinación Jurídica", titular: "LIC. SERGIO MIGUEL QUINTANA CORONADO" },
+];
+
+// =========================
+// Estado
+// =========================
+let state = {
+  view: "setup",
+  mesa: "",
+  role: "", // "admin" | "mesa"
+  authOk: false,
+  adminPinInput: "",
+  records: [],
+  nextSeq: 1,
+  editingIdx: null,
+
+  form: blankForm(),
+  saving: false,
+
+  search: "",
+  statusFilter: "Todos",
+  navOpen: false,
+
+  preview: null,
+  previewIdx: -1,
+  ticketDraft: null,
+  followNote: "",
+
+  lastSaved: null,
+  showExport: false,
+  showCitizenHistory:false,
+  coloniaAC: { open:false, q:"", hi:-1, flat:[], byTipo:{} },
+};
+
+function blankForm() {
+  return {
+    programa:"", programaOtro:"", nombre:"", curp:"", calle:"", cp:"",
+    colonia:"", telefono:"", catUrb:[], catLeg:[], otraUrb:"", otraLeg:"",
+    resumen:"", accion:"", antecedente:"", enlace:"", compromiso:"", whatsapp:"",
+    compCiudadano:"", aceptaPriv:false, servidor:"",
+    assignedMesa:"1",
+    ticketStatus:"Nuevo", ticketPriority:"Media", ticketArea:"", ticketDueDate:"",
+  };
+}
+
+// =========================
+// Persistencia
+// =========================
+function loadData() {
+  try {
+    const d = JSON.parse(localStorage.getItem("cedulas_coatza_v2") || "null");
+    if (d) {
+      state.records = (d.records || []).map(ensureTicketFields);
+      state.mesa = d.mesa || "";
+      state.role = d.role || (d.mesa ? "mesa" : "");
+      state.authOk = !!d.authOk || (state.role==="mesa" && !!state.mesa);
+      state.nextSeq = d.nextSeq || 1;
+      if (state.role==="admin" && state.authOk) state.view = "records";
+      else if (state.role==="mesa" && state.mesa) state.view = "records";
+    }
+  } catch(e) {}
+}
+function saveData() {
+  try {
+    localStorage.setItem("cedulas_coatza_v2", JSON.stringify({
+      records: state.records, mesa: state.mesa, role: state.role, authOk: state.authOk, nextSeq: state.nextSeq
+    }));
+  } catch(e) {}
+}
+
+// =========================
+// Utilidades
+// =========================
+function makeFolio(mesa, seq) {
+  const d = new Date();
+  return `CAAE-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}-M${mesa}-${String(seq).padStart(4,"0")}`;
+}
+function dateNow() {
+  const d=new Date();
+  return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;
+}
+function timeNow() {
+  const d=new Date();
+  return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+}
+function dateLong() {
+  return new Date().toLocaleDateString("es-MX",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+}
+function toast(msg,type="ok") {
+  const el=document.getElementById("toast");
+  el.textContent=msg;
+  el.className=type+" show";
+  setTimeout(()=>el.className="",3500);
+}
+function esc(s) {
+  return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+// =========================
+// Duplicados (validación de ciudadano por nombre/CURP/teléfono)
+// =========================
+function normName(s){
+  return String(s||"").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9\s]/g," ")
+    .replace(/\s+/g," ").trim();
+}
+function normPhone(s){
+  return String(s||"").replace(/\D/g,"").slice(0,10);
+}
+function normCurp(s){
+  return String(s||"").toUpperCase().replace(/\s+/g,"").slice(0,18);
+}
+function getDupInfoFromForm(){
+  const f = state.form || {};
+  const kName = normName(f.nombre);
+  const kCurp = normCurp(f.curp);
+  const kTel  = normPhone(f.telefono);
+
+  const keys = [];
+  if(kName && kName.length>=6) keys.push({t:"nombre", v:kName});
+  if(kCurp && kCurp.length==18) keys.push({t:"curp", v:kCurp});
+  if(kTel && kTel.length==10) keys.push({t:"telefono", v:kTel});
+
+  const folios = [];
+  let count = 0;
+
+  state.records.forEach((r,idx)=>{
+    if(state.editingIdx!==null && idx===state.editingIdx) return; // excluye el mismo registro al editar
+    const rn = normName(r.nombre);
+    const rc = normCurp(r.curp);
+    const rt = normPhone(r.telefono);
+
+    let hit = false;
+    keys.forEach(k=>{
+      if(k.t==="nombre" && rn && rn===k.v) hit = true;
+      if(k.t==="curp" && rc && rc===k.v) hit = true;
+      if(k.t==="telefono" && rt && rt===k.v) hit = true;
+    });
+    if(hit){
+      count++;
+      if(r.folio) folios.push(r.folio);
+    }
+  });
+
+  return { count, keys, folios: folios.slice(0,6) };
+}
+function refreshDupInfo(){
+  const info = getDupInfoFromForm();
+  state.dupInfo = info;
+  return info;
+}
+
+function dupBannerHTML(){
+  const di = state.dupInfo || refreshDupInfo();
+  if(!di || !di.count) return "";
+  const keys = (di.keys||[]).map(k=> k.t==='nombre' ? 'Nombre' : (k.t==='curp'?'CURP':'Teléfono')).join(' / ') || 'Coincidencias';
+  const fols = (di.folios||[]).length ? di.folios.map(f=>`<span class="pill" style="margin-right:6px;margin-top:6px;display:inline-block">${esc(f)}</span>`).join('') : '';
+  return `
+    <div class="card" style="border-left:4px solid var(--gold);background:#FFF8E1;margin-bottom:10px">
+      <div style="font-weight:900;color:var(--guinda);font-size:12px">⚠️ Este ciudadano ya tiene registros previos</div>
+      <div style="margin-top:4px;font-size:11px;color:var(--gray)">
+        Detectado por: <b style="color:var(--guinda)">${keys}</b> · Total de registros previos: <b style="color:var(--guinda)">${di.count}</b>
+      </div>
+      ${fols ? `<div style="margin-top:6px">${fols}<div class="small-muted" style="margin-top:6px">Folios recientes (muestra):</div></div>` : ''}
+    </div>
+  `;
+}
+let _dupBannerTimer = null;
+function updateDupBanner(){
+  // debounce ligero para no recalcular en cada tecla rápidamente
+  if(_dupBannerTimer) clearTimeout(_dupBannerTimer);
+  _dupBannerTimer = setTimeout(()=>{
+    const el = document.getElementById("dupBanner");
+    if(!el) return;
+    el.innerHTML = dupBannerHTML();
+  }, 90);
+}
+
+
+
+// =========================
+// Identidad del ciudadano + historial
+// =========================
+function citizenKeyFromFields(nombre, curp, telefono){
+  const c = normCurp(curp);
+  const t = normPhone(telefono);
+  const n = normName(nombre);
+  if(c && c.length===18) return `CURP:${c}`;
+  if(t && t.length===10) return `TEL:${t}`;
+  if(n && n.length>=6) return `NOM:${n}`;
+  return "";
+}
+function citizenKeyFromRecord(r){
+  return r.citizenKey || citizenKeyFromFields(r.nombre, r.curp, r.telefono);
+}
+function citizenIdsFromRecord(r){
+  return {
+    curp: normCurp(r && r.curp),
+    tel:  normPhone(r && r.telefono),
+    nombre: normName(r && r.nombre)
+  };
+}
+function recordMatchesCitizenIds(r, ids){
+  if(!ids) return false;
+  const rc = normCurp(r && r.curp);
+  const rt = normPhone(r && r.telefono);
+  const rn = normName(r && r.nombre);
+  // Match por cualquiera de los identificadores (CURP / Tel / Nombre normalizado)
+  if(ids.curp && ids.curp.length===18 && rc && rc===ids.curp) return true;
+  if(ids.tel  && ids.tel.length===10  && rt && rt===ids.tel) return true;
+  if(ids.nombre && ids.nombre.length>=6 && rn && rn===ids.nombre) return true;
+  return false;
+}
+function citizenHistoryByIds(ids, excludeIdx=null){
+  const items = [];
+  if(!ids || (!ids.curp && !ids.tel && !ids.nombre)) return items;
+  state.records.forEach((r, idx)=>{
+    if(excludeIdx!==null && idx===excludeIdx) return;
+    if(recordMatchesCitizenIds(r, ids)){
+      items.push({
+        folio: r.folio||"",
+        fecha: r.fecha||"",
+        hora: r.hora||"",
+        programa: (r.programa==="Otro" ? (`Otro — ${(r.programaOtro||"").trim()||"Sin especificar"}`) : (r.programa||"")) || "Sin programa",
+        area: (r.ticket && r.ticket.area) ? r.ticket.area : "",
+        status: (r.ticket && r.ticket.status) ? r.ticket.status : "",
+        resumen: (r.resumen||"").trim()
+      });
+    }
+  });
+  // Orden descendente por fecha/hora si es posible (DMY)
+  function dt(x){
+    const p = String(x.fecha||"").split("/");
+    if(p.length!==3) return 0;
+    const dd=parseInt(p[0],10)||0, mm=parseInt(p[1],10)||0, yy=parseInt(p[2],10)||0;
+    const hp = String(x.hora||"").split(":");
+    const hh=parseInt(hp[0],10)||0, mi=parseInt(hp[1],10)||0;
+    return new Date(yy,mm-1,dd,hh,mi,0,0).getTime();
+  }
+  items.sort((a,b)=> dt(b)-dt(a));
+  return items;
+}
+// Compatibilidad: mantiene firma anterior por si se usa en otras secciones
+function citizenHistoryByKey(key, excludeIdx=null){
+  const items = [];
+  if(!key) return items;
+  state.records.forEach((r, idx)=>{
+    if(excludeIdx!==null && idx===excludeIdx) return;
+    const rk = citizenKeyFromRecord(r);
+    if(rk && rk===key){
+      items.push({
+        folio: r.folio||"",
+        fecha: r.fecha||"",
+        hora: r.hora||"",
+        programa: (r.programa==="Otro" ? (`Otro — ${(r.programaOtro||"").trim()||"Sin especificar"}`) : (r.programa||"")) || "Sin programa",
+        area: (r.ticket && r.ticket.area) ? r.ticket.area : "",
+        status: (r.ticket && r.ticket.status) ? r.ticket.status : "",
+        resumen: (r.resumen||"").trim()
+      });
+    }
+  });
+  function dt(x){
+    const p = String(x.fecha||"").split("/");
+    if(p.length!==3) return 0;
+    const dd=parseInt(p[0],10)||0, mm=parseInt(p[1],10)||0, yy=parseInt(p[2],10)||0;
+    const hp = String(x.hora||"").split(":");
+    const hh=parseInt(hp[0],10)||0, mi=parseInt(hp[1],10)||0;
+    return new Date(yy,mm-1,dd,hh,mi,0,0).getTime();
+  }
+  items.sort((a,b)=> dt(b)-dt(a));
+  return items;
+}
+function renderCitizenHistoryHTML(items){
+  if(!items || !items.length){
+    return `<div class="small-muted" style="margin-top:6px">Sin historial previo.</div>`;
+  }
+  const rows = items.slice(0,10).map(it=>`
+    <div class="modal-row">
+      <div class="modal-lbl" style="width:120px">Folio</div>
+      <div class="modal-val"><span style="font-family:monospace;font-weight:800;color:var(--guinda)">${esc(it.folio)}</span>
+        <div class="small-muted" style="margin-top:4px">${esc(it.fecha)} ${esc(it.hora)} · ${esc(it.programa)}</div>
+        ${it.area||it.status?`<div class="small-muted" style="margin-top:2px">Área: <b style="color:var(--guinda)">${esc(it.area||"—")}</b> · Estatus: <b style="color:var(--guinda)">${esc(it.status||"—")}</b></div>`:""}
+        ${it.resumen?`<div style="margin-top:6px;font-size:11px;color:var(--gray)">${esc(it.resumen)}</div>`:""}
+      </div>
+    </div>
+  `).join("");
+  const extra = items.length>10 ? `<div class="small-muted" style="margin-top:8px">Mostrando 10 de ${items.length} registros.</div>` : "";
+  return rows + extra;
+}
+
+
+
+
+
+// ─── Días restantes a fecha límite (dueDate) ───
+function daysRemaining(dueDate){
+  if(!dueDate) return null;
+  const today = new Date();
+  const due = new Date(dueDate);
+  // Normalizar a medianoche
+  today.setHours(0,0,0,0);
+  due.setHours(0,0,0,0);
+  const diff = due - today;
+  return Math.ceil(diff / (1000 * 60 * 60 * 24));
+}
+
+// Considera estados cerrados/resueltos para no marcar "vencido" ni contar SLA
+function isClosedStatus(status){
+  const s = String(status||"").toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  // Ajusta aquí si usas otros nombres de estado
+  return s.includes("cerrad") || s.includes("resuelt") || s.includes("finaliz") || s.includes("concluid") || s==="cerrado" || s==="resuelto";
+}
+
+
+// ─── Autocomplete: Colonias (agrupado por tipo) ───
+function norm(s){
+  return String(s||"").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/\s+/g," ").trim();
+}
+function coloniaFocus(){
+  state.coloniaAC.open = true;
+  state.coloniaAC.hi = -1;
+  coloniaFilter(state.form.colonia || "");
+  render();
+}
+function coloniaBlur(){
+  // deja que el click en una sugerencia alcance a ejecutarse
+  setTimeout(()=>{ state.coloniaAC.open=false; state.coloniaAC.hi=-1; render(); }, 140);
+}
+function coloniaInput(val){
+  setField('colonia', val);
+  state.coloniaAC.open = true;
+  state.coloniaAC.hi = -1;
+  coloniaFilter(val);
+  render();
+}
+function coloniaFilter(q){
+  const nq = norm(q);
+  const byTipo = {};
+  COLONIA_TIPO_ORDEN.forEach(t=>byTipo[t]=[]);
+  // Si no hay texto, muestra algunas sugerencias por tipo (para no soltar un mar infinito)
+  if(!nq){
+    COLONIAS.forEach(c=>{
+      if(byTipo[c.tipo] && byTipo[c.tipo].length < 10) byTipo[c.tipo].push(c);
+    });
+  } else {
+    COLONIAS.forEach(c=>{
+      if(norm(c.nombre).includes(nq)){
+        (byTipo[c.tipo] || (byTipo[c.tipo]=[])).push(c);
+      }
+    });
+    // limita resultados por tipo
+    Object.keys(byTipo).forEach(t=>{ byTipo[t] = (byTipo[t]||[]).slice(0, 35); });
+  }
+  // aplana para navegación con teclado
+  const flat = [];
+  COLONIA_TIPO_ORDEN.forEach(t=>{ (byTipo[t]||[]).forEach(c=>flat.push(c)); });
+  state.coloniaAC.q = q;
+  state.coloniaAC.flat = flat;
+  state.coloniaAC.byTipo = byTipo;
+}
+function coloniaPick(idx){
+  const item = state.coloniaAC.flat[idx];
+  if(!item) return;
+  const v = `${item.nombre} — ${item.tipo}`;
+  setField('colonia', v);
+  state.coloniaAC.open = false;
+  state.coloniaAC.hi = -1;
+  render();
+}
+function coloniaKey(ev){
+  if(!state.coloniaAC.open && (ev.key==="ArrowDown" || ev.key==="ArrowUp")){
+    coloniaFocus(); ev.preventDefault(); return;
+  }
+  if(!state.coloniaAC.open) return;
+  const n = (state.coloniaAC.flat||[]).length;
+  if(ev.key==="ArrowDown"){
+    state.coloniaAC.hi = n ? (state.coloniaAC.hi + 1) % n : -1;
+    render(); ev.preventDefault();
+  } else if(ev.key==="ArrowUp"){
+    state.coloniaAC.hi = n ? (state.coloniaAC.hi - 1 + n) % n : -1;
+    render(); ev.preventDefault();
+  } else if(ev.key==="Enter"){
+    if(state.coloniaAC.hi>=0) coloniaPick(state.coloniaAC.hi);
+    state.coloniaAC.open = false;
+    render(); ev.preventDefault();
+  } else if(ev.key==="Escape"){
+    state.coloniaAC.open = false; state.coloniaAC.hi=-1; render(); ev.preventDefault();
+  }
+}
+function renderColoniaList(){
+  if(!state.coloniaAC.open) return "";
+  // Mantén sugerencias sincronizadas aunque el usuario cambie el valor por código (ej. limpiar)
+  coloniaFilter(state.form.colonia || "");
+  const byTipo = state.coloniaAC.byTipo || {};
+  const q = norm(state.form.colonia || "");
+  const hasAny = (state.coloniaAC.flat||[]).length>0;
+
+  let html = `<div class="ac-list" id="coloniaSug">`;
+  if(!hasAny){
+    html += `<div class="ac-empty">${q? "Sin coincidencias" : "Sin sugerencias"}</div></div>`;
+    return html;
+  }
+  // Para resaltar por teclado, necesitamos el índice global
+  let gi = 0;
+  COLONIA_TIPO_ORDEN.forEach(t=>{
+    const arr = (byTipo[t]||[]);
+    if(!arr.length) return;
+    html += `<div class="ac-head">${t}</div>`;
+    arr.forEach(c=>{
+      const hi = (gi === state.coloniaAC.hi) ? " hi" : "";
+      html += `<div class="ac-item${hi}" onmousedown="coloniaPick(${gi})"><span>${esc(c.nombre)}</span><span class="t">${esc(c.tipo)}</span></div>`;
+      gi++;
+    });
+  });
+  html += `</div>`;
+  return html;
+}
+
+// ─── Autocomplete nativo: Colonias (datalist) ───
+function renderColoniaDatalist(){
+  const seen = new Set();
+  let html = `<datalist id="coloniasList">`;
+  COLONIAS.forEach(c=>{
+    const v = String(c.nombre||"").trim();
+    if(!v || seen.has(v)) return;
+    seen.add(v);
+    html += `<option value="${esc(v)}"></option>`;
+  });
+  html += `</datalist>`;
+  return html;
+}
+
+
+// =========================
+// Ticket: compatibilidad y defaults
+// =========================
+function ensureTicketFields(r) {
+  if (!r) return r;
+  // compat: asignación de mesa
+  if(!r.assignedMesa){
+    let m = "";
+    const at = (r.ticket && r.ticket.assignedTo) ? String(r.ticket.assignedTo) : "";
+    const mm = at.match(/mesa\s*(\d)/i);
+    if(mm) m = mm[1];
+    if(!m && r.mesa) m = String(r.mesa).replace(/[^0-9]/g,"");
+    r.assignedMesa = m || "";
+  }
+  if (!r.ticket) {
+    r.ticket = {
+      status: "Nuevo",
+      priority: "Media",
+      area: "",
+      assignedTo: "",
+      dueDate: "",
+      history: [],
+      responses: [],
+    };
+  }
+  r.ticket.status = r.ticket.status || "Nuevo";
+  r.ticket.priority = r.ticket.priority || "Media";
+  r.ticket.area = r.ticket.area || "";
+  r.ticket.assignedTo = r.ticket.assignedTo || "";
+  r.ticket.dueDate = r.ticket.dueDate || "";
+  r.ticket.history = Array.isArray(r.ticket.history) ? r.ticket.history : [];
+  r.ticket.responses = Array.isArray(r.ticket.responses) ? r.ticket.responses : [];
+
+  // sincroniza texto "Asignado a" cuando solo tenemos assignedMesa
+  if(r.assignedMesa && !r.ticket.assignedTo){
+    r.ticket.assignedTo = mesaLabel(r.assignedMesa);
+  }
+  return r;
+}
+
+// =========================
+// NOTIFICACIONES (mensajes no leídos)
+// =========================
+function viewerKey(){
+  return isAdmin() ? "admin" : ("mesa" + String(state.mesa||"").trim());
+}
+
+function inferMesaKeyFromBy(by){
+  const s = String(by||"").toLowerCase();
+  const mm = s.match(/mesa\s*(\d+)/i);
+  if(mm) return "mesa" + mm[1];
+  return "";
+}
+
+function ensureCommReadFields(r){
+  r = ensureTicketFields(r);
+  const nowIso = new Date().toISOString();
+
+  // History = mensajes del admin
+  r.ticket.history = Array.isArray(r.ticket.history) ? r.ticket.history : [];
+  r.ticket.history.forEach(h=>{
+    if(!h) return;
+    h.ts = h.ts || nowIso;
+    h.authorKey = h.authorKey || "admin";
+    h.readBy = (h.readBy && typeof h.readBy === "object") ? h.readBy : {};
+    // Por defecto, el autor ya lo "leyó"
+    if(!h.readBy[h.authorKey]) h.readBy[h.authorKey] = h.ts;
+  });
+
+  // Responses = mensajes de mesa
+  r.ticket.responses = Array.isArray(r.ticket.responses) ? r.ticket.responses : [];
+  r.ticket.responses.forEach(res=>{
+    if(!res) return;
+    res.ts = res.ts || nowIso;
+    const mk = res.authorKey || inferMesaKeyFromBy(res.by) || (state.mesa ? ("mesa"+String(state.mesa).trim()) : "");
+    res.authorKey = mk || "mesa";
+    res.readBy = (res.readBy && typeof res.readBy === "object") ? res.readBy : {};
+    if(!res.readBy[res.authorKey]) res.readBy[res.authorKey] = res.ts;
+  });
+
+  return r;
+}
+
+function isMsgUnreadForViewer(msg){
+  const vk = viewerKey();
+  if(!msg) return false;
+  const ak = msg.authorKey || (msg.kind==="admin" ? "admin" : inferMesaKeyFromBy(msg.by) || "mesa");
+  const rb = (msg.readBy && typeof msg.readBy === "object") ? msg.readBy : {};
+  if(ak === vk) return false; // propios
+  // Admin solo considera mensajes de mesas; Mesa solo considera mensajes del admin
+  if(isAdmin() && ak !== "admin" && !rb[vk]) return true;
+  if(isMesa() && ak === "admin" && !rb[vk]) return true;
+  return false;
+}
+
+function unreadCountForRecord(r0){
+  const r = ensureCommReadFields(r0);
+  const vk = viewerKey();
+  let c = 0;
+
+  (r.ticket.history||[]).forEach(h=>{
+    const ak = h.authorKey || "admin";
+    const rb = h.readBy || {};
+    if(isMesa() && ak === "admin" && !rb[vk]) c++;
+  });
+
+  (r.ticket.responses||[]).forEach(res=>{
+    const ak = res.authorKey || inferMesaKeyFromBy(res.by) || "mesa";
+    const rb = res.readBy || {};
+    if(isAdmin() && ak !== "admin" && !rb[vk]) c++;
+  });
+
+  return c;
+}
+
+function unreadTotal(){
+  const list = isAdmin() ? state.records : getRoleRecords();
+  return (list||[]).reduce((acc,r)=> acc + unreadCountForRecord(r), 0);
+}
+
+function markTicketMessagesRead(r0){
+  const r = ensureCommReadFields(r0);
+  const vk = viewerKey();
+  const nowIso = new Date().toISOString();
+  let changed = false;
+
+  // Mesa marca como leído mensajes del admin
+  if(isMesa()){
+    (r.ticket.history||[]).forEach(h=>{
+      if(!h.readBy) h.readBy = {};
+      if((h.authorKey||"admin")==="admin" && !h.readBy[vk]){
+        h.readBy[vk] = nowIso;
+        changed = true;
+      }
+    });
+  }
+
+  // Admin marca como leído mensajes de mesas
+  if(isAdmin()){
+    (r.ticket.responses||[]).forEach(res=>{
+      if(!res.readBy) res.readBy = {};
+      const ak = res.authorKey || inferMesaKeyFromBy(res.by) || "mesa";
+      if(ak !== "admin" && !res.readBy[vk]){
+        res.readBy[vk] = nowIso;
+        changed = true;
+      }
+    });
+  }
+
+  return changed;
+}
+
+// =========================
+// Render principal
+// =========================
+function render() {
+  const app = document.getElementById("app");
+  if(!state.authOk && state.view!=="setup") state.view="setup";
+  if (state.view==="setup") app.innerHTML = renderSetup();
+  else app.innerHTML = renderTopBar() + '<div class="container">' + (state.view==="form"?renderForm(): state.view==="records"?renderRecords(): state.view==="stats"?renderStats(): renderManual()) + '</div>' + renderModal() + renderExportModal();
+}
+
+// ═══ SETUP ═══
+function renderSetup() {
+  const selAdmin = state.role === "admin";
+  const selMesa = state.role === "mesa";
+  return `<div class="setup-bg"><div class="setup-card">
+    <div class="setup-icon"><img src="${LOGO_B64}" alt="Logo Ayuntamiento" style="width:100%;border-radius:8px"></div>
+    <h1>Sistema de Cédulas Ciudadanas</h1>
+    <p class="tagline">H. Ayuntamiento de Coatzacoalcos · 2026–2029</p>
+    <p class="sub">Coordinación de Atención Ciudadana y Asuntos Especiales</p>
+
+    <div style="text-align:left;margin-bottom:12px">
+      <label style="font-size:12px;font-weight:700;color:var(--guinda);display:block;margin-bottom:8px">Selecciona tu perfil</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <button class="mesa-btn ${selAdmin?'sel':''}" style="font-size:14px;padding:14px 0" onclick="selectRole('admin')">👑 Administrador</button>
+        <button class="mesa-btn ${selMesa?'sel':''}" style="font-size:14px;padding:14px 0" onclick="selectRole('mesa')">🧑‍💼 Mesa</button>
+      </div>
+
+      ${selAdmin ? `
+        <label style="font-size:11px;font-weight:700;color:var(--guinda);display:block;margin-bottom:4px">PIN de Administrador</label>
+        <input class="inp" type="password" value="${esc(state.adminPinInput)}" oninput="state.adminPinInput=this.value" placeholder="Escribe el PIN">
+        <div class="setup-hint" style="margin-top:8px">El Administrador puede: registrar, asignar, editar/eliminar, exportar y ver estadísticas.</div>
+      ` : ''}
+
+      ${selMesa ? `
+        <label style="font-size:12px;font-weight:600;color:var(--guinda);display:block;margin-bottom:10px">Mesa asignada</label>
+        <div class="mesa-grid">${[1,2,3,4,5,6].map(n=>`<button class="mesa-btn ${state.mesa===String(n)?'sel':''}" onclick="selectMesa('${n}')">${n}<small>Mesa ${n}</small></button>`).join("")}</div>
+        <p class="setup-hint">Las mesas sólo pueden ver sus tickets asignados. No pueden editar, eliminar ni ver estadísticas.</p>
+      ` : ''}
+
+      ${(!selAdmin && !selMesa) ? `<p class="setup-hint">Elige “Administrador” o “Mesa”.</p>` : ``}
+    </div>
+
+    <button class="btn-start ${(selAdmin || (selMesa && state.mesa)) ? 'ready':'disabled'}" onclick="startSystem()">
+      ${selAdmin ? 'Iniciar como Administrador' : (selMesa && state.mesa ? `Iniciar → Mesa ${state.mesa}` : 'Selecciona un perfil')}
+    </button>
+  </div></div>`;
+}
+
+// ═══ TOP BAR ═══
+function renderTopBar() {
+  const roleTag = isAdmin() ? "ADMIN" : `MESA ${esc(state.mesa)}`;
+  const cases = isAdmin() ? state.records.length : getRoleRecords().length;
+  return `<div class="top-bar"><div class="top-inner">
+    <div style="display:flex;align-items:center;gap:12px">
+      <img src="${LOGO_B64}" class="top-logo" alt="Logo">
+      <div>
+        <p class="sub">Sistema de Cédulas + Tickets · Versión Local</p>
+        <p class="sub" style="margin-top:2px;color:rgba(255,255,255,.55)">Perfil: <b style="color:var(--gold)">${roleTag}</b></p>
+      </div>
+    </div>
+    <div class="nav-shell">
+      <div class="nav-badges">
+        <div class="badge"><span class="dot"></span><span>Local</span><span class="sep">|</span><span class="mesa-tag">${roleTag}</span><span class="sep">|</span><span>${cases} casos</span></div>
+        <div class="badge" style="background:rgba(255,255,255,.14)"><span>🔔</span><span>${unreadTotal()} sin leer</span></div>
+      </div>
+      <button class="nav-toggle" onclick="toggleNav()">☰ <b>Menú</b></button>
+      <div class="nav-btns ${state.navOpen?'open':''}">
+        ${isAdmin()?`<button class="nav-btn ${state.view==='form'?'active':''}" onclick="go('form')">✏ Nueva</button>`:''}
+        <button class="nav-btn ${state.view==='records'?'active':''}" onclick="go('records')">📋 Registros${unreadTotal()>0?` <span style=\"margin-left:6px;background:rgba(255,255,255,.16);padding:2px 7px;border-radius:999px;font-size:10px;color:#fff\">${unreadTotal()}</span>`:''}</button>
+        ${isAdmin()?`<button class="nav-btn ${state.view==='stats'?'active':''}" onclick="go('stats')">📊 Estadísticas</button>`:''}
+        <button class="nav-btn ${state.view==='manual'?'active':''}" onclick="go('manual')">📘 Manual</button>
+        ${isAdmin()?`<button class="nav-btn" style="background:rgba(255,255,255,.08);color:rgba(255,255,255,.5)" onclick="closeNav();showExport()">📤 Exportar</button>`:''}
+        <button class="nav-btn sm" onclick="closeNav();changeMesa()">🚪</button>
+      </div>
+    </div>
+  </div></div>`;
+}
+
+// ═══ FORM ═══
+function secHead(num,title,icon) { return `<div class="sec-head"><span class="icon">${icon}</span><span class="num">${num}.</span><span class="txt">${title}</span></div>`; }
+function chkRow(label,on,onclick) { return `<div class="chk-row ${on?'on':''}" onclick="${onclick}"><span class="chk-box ${on?'on':''}">${on?'✓':''}</span>${esc(label)}</div>`; }
+function detBox(num,title,field,ph) {
+  return `<div class="det-box"><div class="det-head"><span class="n">${num}.</span><span class="t">${title}</span></div>
+  <div class="det-body"><textarea class="ta" rows="2" style="background:var(--white)" oninput="setField('${field}',this.value)" placeholder="${ph}">${esc(state.form[field])}</textarea></div></div>`;
+}
+
+function renderForm() {
+  if(!isAdmin()){
+    return `<div class="card"><div style="font-weight:800;color:var(--guinda)">Acceso restringido</div>
+      <div style="margin-top:6px;font-size:12px;color:var(--gray)">Solo el Administrador puede registrar nuevos casos.</div></div>`;
+  }
+
+  const f = state.form;
+  const folio = makeFolio(String(f.assignedMesa||"1"), state.nextSeq);
+
+  return `
+  <div class="card folio-bar">
+    <div><span style="font-size:10.5px;color:var(--gray)">Próximo folio: </span><span class="folio">${folio}</span></div>
+    <span class="date">${dateLong()}</span>
+  </div>
+
+  ${state.editingIdx!==null?`<div class="card" style="border-left:4px solid var(--gold);background:var(--guinda-xxl);display:flex;align-items:center;justify-content:space-between;gap:10px">
+    <div style="font-size:12px;color:var(--guinda);font-weight:700">✏ Editando registro: <span style="font-family:monospace">${esc(state.records[state.editingIdx]?.folio||"")}</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn-view" onclick="cancelEdit()">↩ Cancelar</button>
+      <button class="btn-print" onclick="doPrint(state.editingIdx)">🖨 Imprimir</button>
+    </div>
+  </div>`:""}
+
+  ${state.lastSaved?`<div class="last-saved"><span>Última guardada: <b>${esc(state.lastSaved.folio)}</b> — ${esc(state.lastSaved.nombre)}</span>
+    <button class="btn-reprint" onclick="doPrint(${state.records.indexOf(state.lastSaved)})">🖨 Reimprimir</button></div>`:''}
+
+  <div class="card">
+    <label style="font-size:10.5px;font-weight:600;color:var(--guinda);text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:7px">Programa</label>
+    <div class="prog-btns">${PROGRAMAS.map(p=>`<button class="prog-btn ${f.programa===p?'sel':''}" onclick="setProg('${p}')">${p}</button>`).join("")}</div>
+    ${f.programa==="Otro"?`<div style="margin-top:7px"><input class="inp" value="${esc(f.programaOtro)}" oninput="setField('programaOtro',this.value)" placeholder="Especificar..."></div>`:''}
+  </div>
+
+  <div class="card">
+    ${secHead("I","DATOS GENERALES DEL SOLICITANTE","👤")}
+    
+
+  ${(() => { refreshDupInfo(); return `<div id="dupBanner">${dupBannerHTML()}</div>`; })()}
+
+<div class="grid2">
+      <div class="field span2"><label>Nombre completo *</label><input class="inp" value="${esc(f.nombre)}" oninput="setField('nombre',this.value)" placeholder="Nombre completo"></div>
+      <div class="field"><label>CURP (opcional)</label><input class="inp" value="${esc(f.curp)}" oninput="setField('curp',this.value)" placeholder="18 caracteres" maxlength="18" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label>Teléfono</label><input class="inp" value="${esc(f.telefono)}" oninput="setField('telefono',this.value)" placeholder="10 dígitos" inputmode="numeric" pattern="\d{10}" maxlength="10" autocomplete="tel"></div>
+      <div class="field"><label>Calle y número</label><input class="inp" value="${esc(f.calle)}" oninput="setField('calle',this.value)" placeholder="Dirección"></div>
+      <div class="field"><label>Código Postal</label><input class="inp" value="${esc(f.cp)}" oninput="setField('cp',this.value)" placeholder="C.P."></div>
+      <div class="field span2"><label>Colonia / Fraccionamiento</label>
+        <div class="ac-wrap">
+          <input id="coloniaInp" class="inp" list="coloniasList" value="${esc(f.colonia)}"
+            oninput="setField('colonia',this.value)" placeholder="Escribe tu colonia...">
+          ${renderColoniaDatalist()}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    ${secHead("II","CATEGORIZACIÓN DEL ASUNTO","📂")}
+    <div class="grid2">
+      <div>
+        <p class="chk-grp-title">Gestión Urbana y Territorial</p>
+        ${CATS_URB.map(c=>chkRow(c,f.catUrb.includes(c),`toggleCat('catUrb','${c.replace(/'/g,"\'")}')`)).join("")}
+        <div style="margin-top:4px"><input class="inp" value="${esc(f.otraUrb)}" oninput="setField('otraUrb',this.value)" placeholder="Otro (especificar)..."></div>
+      </div>
+      <div>
+        <p class="chk-grp-title">Asesoría Legal y Gestión Externa</p>
+        ${CATS_LEG.map(c=>chkRow(c,f.catLeg.includes(c),`toggleCat('catLeg','${c.replace(/'/g,"\'")}')`)).join("")}
+        <div style="margin-top:4px"><input class="inp" value="${esc(f.otraLeg)}" oninput="setField('otraLeg',this.value)" placeholder="Otro (especificar)..."></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    ${secHead("III","RESUMEN DEL PROBLEMA O SOLICITUD","📝")}
+    <textarea class="ta" rows="3" oninput="setField('resumen',this.value)" placeholder="Describir de forma breve y clara (máx. 5 líneas)">${esc(f.resumen)}</textarea>
+  </div>
+
+  <div class="card">
+    ${secHead("IV","DETERMINACIÓN DE ATENCIÓN INMEDIATA","⚡")}
+    <p style="font-size:10.5px;color:var(--gray);font-style:italic;margin-bottom:8px">Con fundamento en el artículo 36, fracción XIX de la Ley Orgánica del Municipio Libre de Veracruz.</p>
+    ${detBox("1","Acción sugerida / Ruta de atención","accion","¿Qué trámite inicia hoy?")}
+    ${detBox("2","Antecedente en el Ayuntamiento","antecedente","¿Existe gestión previa, expediente o trámite anterior relacionado?")}
+    ${detBox("3","Unidad Administrativa o Enlace Responsable","enlace","Nombre y cargo del encargado")}
+    ${detBox("4","Compromiso de Información Permanente","compromiso","Llamada, mensaje, oficio...")}
+    <div class="grid2" style="margin-bottom:7px">
+      <div class="field"><label>5. WhatsApp de consulta</label><input class="inp" value="${esc(f.whatsapp)}" oninput="setField('whatsapp',this.value)" placeholder="10 dígitos" inputmode="numeric" pattern="\d{10}" maxlength="10" autocomplete="off"></div>
+      <div class="field"><label>Horario de atención para seguimiento</label><div class="inp-fixed">${HORARIO_FIJO}</div></div>
+    </div>
+    ${detBox("6","Compromiso Ciudadano","compCiudadano","Documentación que debe aportar")}
+  </div>
+
+  <div class="card">
+    ${secHead("T","TICKET DE SEGUIMIENTO (CREACIÓN)","🎫")}
+    <div class="grid2">
+      <div class="field">
+        <label>Estatus</label>
+        <select class="inp" onchange="setField('ticketStatus', this.value)">
+          ${TICKET_STATUS.map(s=>`<option value="${esc(s)}" ${f.ticketStatus===s?'selected':''}>${esc(s)}</option>`).join("")}
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Prioridad</label>
+        <select class="inp" onchange="setField('ticketPriority', this.value)">
+          ${TICKET_PRIORITY.map(p=>`<option value="${esc(p)}" ${f.ticketPriority===p?'selected':''}>${esc(p)}</option>`).join("")}
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Área / Unidad responsable</label>
+        <select class="inp" onchange="setField('ticketArea', this.value)">
+          <option value="" ${!f.ticketArea?'selected':''}>Seleccionar área...</option>
+          ${AREAS_MUNICIPALES.map(a=>`<option value="${esc(a.area)}" ${f.ticketArea===a.area?'selected':''}>${esc(a.area)}</option>`).join("")}
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Asignar a Mesa (perfil)</label>
+        <select class="inp" onchange="setField('assignedMesa', this.value)">
+          ${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${String(f.assignedMesa)===String(n)?'selected':''}>Mesa ${n}</option>`).join("")}
+        </select>
+      </div>
+
+      <div class="field span2">
+        <label>Fecha límite (opcional)</label>
+        <input class="inp" type="date" value="${esc(f.ticketDueDate||'')}" oninput="setField('ticketDueDate', this.value)">
+      </div>
+
+      <div class="field span2" style="font-size:11px;color:var(--gray)">
+        Nota: la Mesa podrá responder en la bitácora con evidencia/archivo. El Administrador cambia estatus y prioridad.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid2">
+      <div class="field"><label>Servidor público que atiende</label><input class="inp" value="${esc(f.servidor)}" oninput="setField('servidor',this.value)" placeholder="Nombre y cargo"></div>
+      <div class="field"><label>Aviso de privacidad</label>
+        <div class="priv-row" onclick="togglePriv()">
+          <span class="priv-box ${f.aceptaPriv?'on':''}">${f.aceptaPriv?'✓':''}</span>
+          <span style="font-size:11.5px;color:var(--gray)">Acepta tratamiento de datos personales</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-save" onclick="handleSave()" ${state.saving?'disabled':''}>${state.saving?'⏳ Guardando...':(state.editingIdx!==null?'💾 Actualizar registro':'💾 Guardar e Imprimir')}</button>
+    <button class="btn-clear" onclick="clearForm()">🗑 Limpiar</button>
+  </div>`;
+}
+
+
+  
+
+
+
+
+  
+
+// ═══ RECORDS ═══
+function setStatusFilter(val){ state.statusFilter = val; render(); }
+
+function getRoleRecords(){
+  if(isAdmin()) return state.records;
+  const m = String(state.mesa||"").trim();
+  return state.records.filter(r=>{
+    r = ensureTicketFields(r);
+    const am = String(r.assignedMesa||"").trim();
+    return am && am === m;
+  });
+}
+
+function getFiltered() {
+  let arr = getRoleRecords();
+  if (state.statusFilter && state.statusFilter !== "Todos") {
+    arr = arr.filter(r => ensureTicketFields(r).ticket.status === state.statusFilter);
+  }
+  if(!state.search) return arr;
+  const s=state.search.toLowerCase();
+  return arr.filter(r=>[r.nombre,r.folio,r.colonia,r.programa,r.mesa].some(v=>(v||"").toLowerCase().includes(s)));
+}
+
+function renderRecords() {
+  const filtered = getFiltered();
+  const filterUI = `
+    <div class="card" style="padding:10px;margin-bottom:10px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span style="font-size:11px;font-weight:700;color:var(--guinda)">Filtrar Ticket:</span>
+          <select class="inp" style="max-width:220px;padding:8px 10px" onchange="setStatusFilter(this.value)">
+            ${["Todos", ...TICKET_STATUS].map(s=>`<option value="${esc(s)}" ${state.statusFilter===s?'selected':''}>${esc(s)}</option>`).join("")}
+          </select>
+        </div>
+        <div style="font-size:11px;color:var(--gray)">Tip: abre un registro y agrega seguimiento para dejar bitácora.</div>
+      </div>
+    </div>`;
+
+  return `<div class="search-bar">
+    <div class="search-wrap"><span class="ico">🔍</span><input value="${esc(state.search)}" oninput="state.search=this.value;render()" placeholder="Buscar por nombre, folio, colonia, programa o mesa..."></div>
+    <span class="count-badge">${filtered.length} / ${state.records.length}</span>
+  </div>
+  ${filterUI}
+  ${filtered.length===0?`<div class="empty"><div class="big">📭</div><p>${state.records.length===0?'Aún no hay cédulas registradas':'Sin resultados'}</p></div>`:
+  filtered.map(r=>{
+    const idx=state.records.indexOf(r);
+    const t=ensureTicketFields(r).ticket;
+    const statusPill = `<span class="rec-tag" style="background:var(--guinda-xl);color:var(--guinda);border:1px solid var(--border)">${esc(t.status)}</span>`;
+    const prioPill = `<span class="rec-tag" style="background:#FFF8E1;color:#7B1E3B;border:1px solid #E9D58A">${esc(t.priority)}</span>`;
+
+// Contador de días a la fecha límite (dueDate)
+const days = daysRemaining(t.dueDate);
+let dueBadge = "";
+// Si el ticket está Resuelto/Cerrado, no mostramos vencimientos
+if(!isClosedStatus(t.status) && days !== null){
+  if(days < 0){
+    dueBadge = `<span class="rec-tag" style="background:#FDEDEC;color:#922B21;border:1px solid #E6B0AA">⚠ Vencido (${Math.abs(days)}d)</span>`;
+  } else if(days === 0){
+    dueBadge = `<span class="rec-tag" style="background:#FFF3CD;color:#856404;border:1px solid #FFEEBA">⏳ Hoy</span>`;
+  } else if(days <= 7){
+    dueBadge = `<span class="rec-tag" style="background:#E8F5E9;color:#1E7E34;border:1px solid #A5D6A7">🟢 ${days}d</span>`;
+  } else {
+    dueBadge = `<span class="rec-tag" style="background:var(--guinda-xxl);color:var(--guinda);border:1px solid var(--border)">${days}d restantes</span>`;
+  }
+}
+    const unread = unreadCountForRecord(r);
+    const unreadPill = unread>0 ? `<span class="rec-tag" style="background:#FFE9A8;color:#7B1E3B;border:1px solid #E9D58A">🔔 ${unread}</span>` : ``;
+    // Historial del ciudadano (contador + último registro)
+    let histMetaHTML = "";
+    try{
+      const ids = citizenIdsFromRecord(r);
+      const items = citizenHistoryByIds(ids, idx); // previos (sin incluir el actual)
+      const total = items.length + 1;
+
+      // Obtener el "último registro" (más reciente) comparando el actual vs. el primer previo (ya viene ordenado desc)
+      const curDT = (()=> {
+        const p = String(r.fecha||"").split("/");
+        if(p.length!==3) return 0;
+        const dd=parseInt(p[0],10)||0, mm=parseInt(p[1],10)||0, yy=parseInt(p[2],10)||0;
+        const hp=String(r.hora||"").split(":");
+        const hh=parseInt(hp[0],10)||0, mi=parseInt(hp[1],10)||0;
+        return new Date(yy,mm-1,dd,hh,mi,0,0).getTime();
+      })();
+
+      const prevTop = items[0] || null;
+      const prevDT = (()=> {
+        if(!prevTop) return 0;
+        const p = String(prevTop.fecha||"").split("/");
+        if(p.length!==3) return 0;
+        const dd=parseInt(p[0],10)||0, mm=parseInt(p[1],10)||0, yy=parseInt(p[2],10)||0;
+        const hp=String(prevTop.hora||"").split(":");
+        const hh=parseInt(hp[0],10)||0, mi=parseInt(hp[1],10)||0;
+        return new Date(yy,mm-1,dd,hh,mi,0,0).getTime();
+      })();
+
+      const latestIsPrev = prevDT > curDT;
+      const latestLabel = latestIsPrev && prevTop ? `${prevTop.fecha} ${prevTop.hora}` : `${r.fecha} ${r.hora}`;
+
+      const num = total>1
+        ? `<span style="font-weight:900;color:var(--guinda);cursor:pointer" onclick="openPreviewHistory(${idx})" title="Ver historial del ciudadano">${total}</span>`
+        : `<span style="font-weight:900;color:var(--guinda)">${total}</span>`;
+
+      histMetaHTML = `<span class="rec-sep">|</span>Registros: ${num} <span class="small-muted" style="margin-left:6px">Último: <b style="color:var(--guinda)">${esc(latestLabel)}</b></span>`;
+    }catch(e){ histMetaHTML = ""; }
+    return `<div class="rec-card">
+      <div class="rec-mesa">M${esc(ensureTicketFields(r).assignedMesa||r.mesa)}</div>
+      <div class="rec-info">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="rec-name">${esc(r.nombre)}</span>
+          <span class="rec-tag">${esc(r.programa)}</span>
+          ${statusPill}
+          ${prioPill}
+          ${dueBadge}
+          ${unreadPill}
+        </div>
+        <div class="rec-meta"><span class="rec-folio">${esc(r.folio)}</span><span class="rec-sep">|</span>${esc(r.fecha)} ${esc(r.hora)}${r.colonia?`<span class="rec-sep">|</span>${esc(r.colonia)}`:'' }${histMetaHTML}</div>
+      </div>
+      <div class="rec-btns"><button class="btn-view" onclick="openPreview(${idx})">👁 Ver</button>${isAdmin()?`<button class="btn-edit" onclick="editRecord(${idx})">✏ Editar</button><button class="btn-del" onclick="deleteRecord(${idx})">🗑 Eliminar</button>`:""}<button class="btn-print" onclick="doPrint(${idx})">🖨</button></div>
+    </div>`;
+  }).join("")}`;
+}
+
+// ═══ MODAL (ver + ticket + bitácora) ═══
+
+
+// ═══ MANUAL ═══
+function renderManual(){
+  return `
+    <div class="card">
+      <div class="sec-head"><span class="icon">📘</span><span class="num">Manual</span><span class="txt">Uso rápido del sistema</span></div>
+
+      <div class="small-muted" style="margin-bottom:10px">
+        Guía express para registrar, dar seguimiento y cerrar tickets sin perderse en el multiverso burocrático.
+      </div>
+
+      <div class="split2">
+        <div class="card" style="border:1px solid var(--ltgray);box-shadow:none">
+          <div style="font-weight:900;color:var(--guinda);margin-bottom:6px">1) Flujo general</div>
+          <div class="mini">
+            <b>1.</b> Crear cédula (Administrador) → <b>2.</b> Asignar Mesa / Área → <b>3.</b> Dar seguimiento (bitácora) → <b>4.</b> Resolver / Cerrar.
+          </div>
+          <hr class="hr-soft">
+          <div class="mini">
+            <b>Tip:</b> Usa <b>Fecha límite</b> para controlar tiempos. El sistema muestra días restantes y marca vencimientos.
+          </div>
+        </div>
+
+        <div class="card" style="border:1px solid var(--ltgray);box-shadow:none">
+          <div style="font-weight:900;color:var(--guinda);margin-bottom:6px">2) Roles y permisos</div>
+          <div class="mini">
+            <span class="pill">Administrador</span> Registra, reasigna, edita/elimina, exporta y ve estadísticas.<br>
+            <span class="pill">Mesa</span> Ve y atiende solo tickets asignados a su mesa (no edita/elimina ni ve estadísticas).
+          </div>
+          <hr class="hr-soft">
+          <div class="mini">
+            El perfil se elige en la pantalla inicial (👑 Administrador / 🧑‍💼 Mesa). 
+          </div>
+        </div>
+      </div>
+
+      <div class="split2" style="margin-top:10px">
+        <div class="card" style="border:1px solid var(--ltgray);box-shadow:none">
+          <div style="font-weight:900;color:var(--guinda);margin-bottom:6px">3) Colores e indicadores</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+            <span class="badge-mini"><span class="dot-g"></span> Verde: ok / resuelto</span>
+            <span class="badge-mini"><span class="dot-y"></span> Amarillo: vence pronto</span>
+            <span class="badge-mini"><span class="dot-r"></span> Rojo: vencido / urgente</span>
+          </div>
+          <hr class="hr-soft">
+          <div class="mini">
+            En la lista de registros verás “píldoras” con <b>Estatus</b>, <b>Prioridad</b>, <b>Días restantes</b> y <b>🔔 sin leer</b>.
+          </div>
+        </div>
+
+        <div class="card" style="border:1px solid var(--ltgray);box-shadow:none">
+          <div style="font-weight:900;color:var(--guinda);margin-bottom:6px">4) Estatus del ticket</div>
+          <div class="mini">
+            <b>Nuevo</b>: recién creado · 
+            <b>En proceso</b>: en atención · 
+            <b>En espera</b>: falta info · 
+            <b>Canalizado</b>: enviado a otra área · 
+            <b>Resuelto</b>: solucionado · 
+            <b>Cerrado</b>: concluido.
+          </div>
+          <hr class="hr-soft">
+          <div class="mini">
+            <b>Nota:</b> “Resuelto / Cerrado” se consideran estados cerrados para no marcar “vencido”.
+          </div>
+        </div>
+      </div>
+
+      <div class="split2" style="margin-top:10px">
+        <div class="card" style="border:1px solid var(--ltgray);box-shadow:none">
+          <div style="font-weight:900;color:var(--guinda);margin-bottom:6px">5) Prioridades</div>
+          <div class="mini">
+            <b>Baja</b>: atención ordinaria · 
+            <b>Media</b>: seguimiento regular · 
+            <b>Alta</b>: requiere pronta acción · 
+            <b>Urgente</b>: impacto inmediato o riesgo.
+          </div>
+          <hr class="hr-soft">
+          <div class="mini">
+            Sugerencia práctica: usa <b>Urgente</b> para casos con riesgo a salud/seguridad o presión de tiempo real.
+          </div>
+        </div>
+
+        <div class="card" style="border:1px solid var(--ltgray);box-shadow:none">
+          <div style="font-weight:900;color:var(--guinda);margin-bottom:6px">6) Bitácora y “sin leer”</div>
+          <div class="mini">
+            Dentro de cada ticket hay mensajes:
+            <br>• <b>Admin → Mesas</b> (history)
+            <br>• <b>Mesas → Admin</b> (responses)
+          </div>
+          <hr class="hr-soft">
+          <div class="mini">
+            El indicador 🔔 muestra mensajes pendientes por leer según el rol. Al abrir el ticket se marcan como leídos.
+          </div>
+        </div>
+      </div>
+
+      <div class="export-info" style="margin-top:10px">
+        <b>Respaldo:</b> Los datos se guardan en el navegador (LocalStorage). Para respaldo oficial usa <b>📤 Exportar</b> (CSV/JSON) periódicamente.
+      </div>
+    </div>
+  `;
+}
+
+
+// ═══ STATS ═══
+function normalizeText(s){
+  return String(s||"")
+    .toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9ñ\s]/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+const STOPWORDS_ES = new Set([
+  "de","la","que","el","en","y","a","los","del","se","las","por","un","para","con","no","una","su","al","lo","como","mas","pero","sus","le","ya","o","este","si","porque","esta","entre","cuando","muy","sin","sobre","tambien","me","hasta","hay","donde","quien","desde","todo","nos","durante","todos","uno","les","ni","contra","otros","ese","eso","ante","ellos","e","esto","mi","mis","tu","tus","te","es","son","sera","fue","ser","estar","estoy","estan","estaba","estaban","algun","alguna","algunos","algunas",
+  "municipio","ayuntamiento","coatza","coatzacoalcos","veracruz"
+]);
+
+function countMapInc(map, key, inc=1){
+  const k = String(key||"").trim() || "—";
+  map[k] = (map[k]||0) + inc;
+}
+
+function topEntries(map, limit=10){
+  return Object.entries(map)
+    .sort((a,b)=>b[1]-a[1])
+    .slice(0, limit);
+}
+
+function computeStats(){
+  const total = state.records.length;
+
+  const byArea = {};
+  const byStatus = {};
+  const byPriority = {};
+  const byPrograma = {};
+  const byMesa = {};
+  const wordCount = {};
+
+  // Fechas límite
+  let dueTotal = 0, overdue = 0, dueToday = 0, dueSoon = 0, noDue = 0;
+  const overdueByArea = {};
+  const dueSoonByArea = {};
+
+  // Tiempos
+  const openAges = [];         // días desde creación (no cerrados)
+  const closedDurations = [];  // días desde creación a cierre (si detecta)
+  const closedByArea = {};
+  const openByArea = {};
+
+  // Tendencia semanal (últimas 8 semanas)
+  const byWeek = {};
+
+  // Mensajería (no leídos)
+  const unreadForAdminByMesa = {};
+  const unreadForMesaByMesa = {};
+  let unreadForAdminTotal = 0;
+  let unreadForMesaTotal = 0;
+
+  function parseDateTimeDMY(fecha, hora){
+    try{
+      if(!fecha) return null;
+      const parts = String(fecha).split("/");
+      if(parts.length!==3) return null;
+      const dd = parseInt(parts[0],10);
+      const mm = parseInt(parts[1],10);
+      const yy = parseInt(parts[2],10);
+      if(!dd || !mm || !yy) return null;
+      let hh = 0, mi = 0;
+      if(hora){
+        const hp = String(hora).split(":");
+        if(hp.length>=2){
+          hh = parseInt(hp[0],10) || 0;
+          mi = parseInt(hp[1],10) || 0;
+        }
+      }
+      return new Date(yy, mm-1, dd, hh, mi, 0, 0);
+    }catch(e){ return null; }
+  }
+  function daysBetween(a,b){
+    if(!a || !b) return null;
+    const ms = b.getTime() - a.getTime();
+    return Math.round(ms/86400000);
+  }
+  function weekKey(d){
+    // ISO-ish week label: YYYY-W##
+    const dt = new Date(d.getTime());
+    dt.setHours(0,0,0,0);
+    // Thursday in current week decides the year
+    dt.setDate(dt.getDate() + 3 - ((dt.getDay()+6)%7));
+    const week1 = new Date(dt.getFullYear(),0,4);
+    const wk = 1 + Math.round(((dt.getTime() - week1.getTime())/86400000 - 3 + ((week1.getDay()+6)%7))/7);
+    return `${dt.getFullYear()}-W${String(wk).padStart(2,"0")}`;
+  }
+
+  state.records.forEach(rr=>{
+    const r = ensureTicketFields(rr);
+    ensureCommReadFields(r);
+
+    const area = r.ticket.area || "Sin asignar";
+    const status = r.ticket.status || "Nuevo";
+    const prio = r.ticket.priority || "Media";
+    const mesa = (r.assignedMesa || "").trim() ? `Mesa ${String(r.assignedMesa).trim()}` : "Sin mesa";
+
+    countMapInc(byArea, area);
+    countMapInc(byStatus, status);
+    countMapInc(byPriority, prio);
+    countMapInc(byMesa, mesa);
+
+    // Programas
+    let prog = (r.programa || "").trim();
+    if(!prog) prog = "Sin programa";
+    if(prog === "Otro"){
+      const det = (r.programaOtro || "").trim();
+      prog = det ? `Otro — ${det}` : "Otro — Sin especificar";
+    }
+    countMapInc(byPrograma, prog);
+
+    // Tendencias por palabras (resumen)
+    const txt = normalizeText(r.resumen);
+    if(txt){
+      txt.split(" ").forEach(w=>{
+        if(!w || w.length<4) return;
+        if(STOPWORDS_ES.has(w)) return;
+        countMapInc(wordCount, w);
+      });
+    }
+
+    // Fecha límite (solo aplica a tickets NO cerrados/resueltos)
+    if(!isClosedStatus(r.ticket.status)){
+      const drem = daysRemaining(r.ticket.dueDate);
+      if(drem === null){
+        noDue++;
+      } else {
+        dueTotal++;
+        if(drem < 0){ overdue++; countMapInc(overdueByArea, area); }
+        else if(drem === 0){ dueToday++; }
+        else if(drem <= 7){ dueSoon++; countMapInc(dueSoonByArea, area); }
+      }
+    }
+
+    // Antigüedad / resolución
+    const createdAt = parseDateTimeDMY(r.fecha, r.hora);
+    if(createdAt){
+      countMapInc(byWeek, weekKey(createdAt));
+      const now = new Date();
+      const age = daysBetween(createdAt, now);
+      if(typeof age === "number"){
+        if(String(status).toLowerCase()==="cerrado"){
+          // buscar timestamp de cierre en historial si existe
+          let closedAt = null;
+          const hist = (r.ticket.history || []).slice();
+          for(const h of hist){
+            if(h && String(h.status||"").toLowerCase()==="cerrado"){
+              const hts = h.ts ? new Date(h.ts) : null;
+              if(hts && !isNaN(hts.getTime())){ closedAt = hts; break; }
+            }
+          }
+          if(!closedAt) closedAt = now;
+          const dur = daysBetween(createdAt, closedAt);
+          if(typeof dur === "number"){
+            closedDurations.push(dur);
+            countMapInc(closedByArea, area);
+          }
+        } else {
+          openAges.push(age);
+          countMapInc(openByArea, area);
+        }
+      }
+    }
+
+    // Mensajería (no leídos)
+    const mesaKey = `mesa${r.mesa||state.mesa||r.assignedMesa||"?"}`;
+    (r.ticket.responses||[]).forEach(res=>{
+      const rb = (res && res.readBy) ? res.readBy : {};
+      if(!rb.admin){
+        unreadForAdminTotal++;
+        countMapInc(unreadForAdminByMesa, mesaKey);
+      }
+    });
+    (r.ticket.history||[]).forEach(h=>{
+      const rb = (h && h.readBy) ? h.readBy : {};
+      if(!rb[mesaKey]){
+        unreadForMesaTotal++;
+        countMapInc(unreadForMesaByMesa, mesaKey);
+      }
+    });
+  });
+
+  function avg(arr){ return arr.length ? Math.round(arr.reduce((a,b)=>a+b,0)/arr.length) : null; }
+  function median(arr){
+    if(!arr.length) return null;
+    const a=[...arr].sort((x,y)=>x-y);
+    const mid=Math.floor(a.length/2);
+    return a.length%2 ? a[mid] : Math.round((a[mid-1]+a[mid])/2);
+  }
+
+  const closedCount = (byStatus["Cerrado"]||0);
+  const openCount = total - closedCount;
+
+  // Tendencia: ordenar semanas y tomar últimas 8
+  const weekEntries = Object.entries(byWeek).sort((a,b)=> a[0].localeCompare(b[0]));
+  const last8 = weekEntries.slice(Math.max(0, weekEntries.length-8));
+  const trend = last8.map(([wk,c])=>({wk, c}));
+
+  // Score por área (0-100): penaliza vencidos y edad promedio de abiertos
+  // Construimos age por área aproximando con openByArea (sin detalle por ticket), score simple con tasas
+  const scoreByArea = {};
+  Object.keys(byArea).forEach(area=>{
+    const totalA = byArea[area]||0;
+    const overA = overdueByArea[area]||0;
+    const openA = openByArea[area]||0;
+    const overRate = totalA ? (overA/totalA) : 0;
+    // sin edades por área, aproximamos presión por abiertos
+    const openRate = totalA ? (openA/totalA) : 0;
+    let score = 100 - Math.round(overRate*70) - Math.round(openRate*25);
+    if(score<0) score=0; if(score>100) score=100;
+    scoreByArea[area] = score;
+  });
+
+  const pctOverdue = dueTotal ? Math.round((overdue/dueTotal)*100) : 0;
+  const pctOnTime = dueTotal ? Math.round(((dueTotal-overdue)/dueTotal)*100) : 0;
+
+  return {
+    total,
+    openCount,
+    closedCount,
+
+    byArea: topEntries(byArea, 10),
+    byPrograma: topEntries(byPrograma, 10),
+    byStatus: topEntries(byStatus, 12),
+    byPriority: topEntries(byPriority, 12),
+    byMesa: topEntries(byMesa, 8),
+    topWords: topEntries(wordCount, 12),
+
+    tiempos: {
+      avgEdadAbiertos: avg(openAges),
+      medEdadAbiertos: median(openAges),
+      avgResolucion: avg(closedDurations),
+      medResolucion: median(closedDurations),
+      cerradosByArea: topEntries(closedByArea, 8),
+    },
+
+    unread: {
+      adminTotal: unreadForAdminTotal,
+      mesaTotal: unreadForMesaTotal,
+      adminByMesa: topEntries(unreadForAdminByMesa, 12),
+      mesaByMesa: topEntries(unreadForMesaByMesa, 12),
+    },
+
+    due: {
+      totalWithDue: dueTotal,
+      noDue,
+      overdue,
+      dueToday,
+      dueSoon,
+      pctOverdue,
+      pctOnTime,
+      overdueByArea: topEntries(overdueByArea, 8),
+      dueSoonByArea: topEntries(dueSoonByArea, 8),
+    },
+
+    trend,
+    scoreByArea: topEntries(scoreByArea, 8),
+  };
+}
+
+
+function rowBar(label, value, max){
+  const pct = max>0 ? Math.round((value/max)*100) : 0;
+  return `<div class="stat-row">
+    <div class="lbl">${esc(label)}</div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="val">${value}</div>
+  </div>`;
+}
+
+function renderStats(){
+  if(!isAdmin()) return `<div class="card"><div style="font-weight:800;color:var(--guinda)">Acceso restringido</div><div style="margin-top:6px;font-size:12px;color:var(--gray)">Solo el Administrador puede ver estadísticas.</div></div>`;
+  const s = computeStats();
+
+  const t = s.tiempos || {};
+  const d = s.due || {};
+  const u = s.unread || {};
+  const trend = s.trend || [];
+
+  const maxArea = s.byArea.length ? s.byArea[0][1] : 0;
+  const maxPrograma = s.byPrograma.length ? s.byPrograma[0][1] : 0;
+  const maxStatus = s.byStatus.length ? s.byStatus[0][1] : 0;
+  const maxMesa = s.byMesa.length ? s.byMesa[0][1] : 0;
+  const maxOverArea = d.overdueByArea.length ? d.overdueByArea[0][1] : 0;
+
+  const avgOpen = (t.avgEdadAbiertos===null) ? "—" : `${t.avgEdadAbiertos} días`;
+  const medOpen = (t.medEdadAbiertos===null) ? "—" : `${t.medEdadAbiertos} días`;
+  const avgRes  = (t.avgResolucion===null) ? "—" : `${t.avgResolucion} días`;
+  const medRes  = (t.medResolucion===null) ? "—" : `${t.medResolucion} días`;
+
+  const riskFlag = (d.pctOverdue>=25) ? "🟥" : (d.pctOverdue>=10 ? "🟧" : "🟩");
+  const msgFlag  = ((u.adminTotal+u.mesaTotal)>=10) ? "🟧" : ((u.adminTotal+u.mesaTotal)>0 ? "🟨" : "🟩");
+
+  // spark values
+  const maxTrend = trend.reduce((m,o)=>Math.max(m, o.c||0), 0) || 1;
+
+  // KPI helper: progress band percent
+  function bandPct(n, denom){ if(!denom) return 0; return Math.max(0, Math.min(100, Math.round((n/denom)*100))); }
+
+  // Backlog normalized bars
+  const statusMap = Object.fromEntries(s.byStatus);
+  const st = {
+    nuevo: statusMap["Nuevo"]||0,
+    enProceso: statusMap["En proceso"]||0,
+    enEspera: statusMap["En espera"]||0,
+    canalizado: statusMap["Canalizado"]||0,
+    resuelto: statusMap["Resuelto"]||0,
+    cerrado: statusMap["Cerrado"]||0,
+  };
+  const backlogTotal = Object.values(st).reduce((a,b)=>a+b,0) || 1;
+
+  return `
+    <div class="card stat-kpi">
+      <div>
+        ${secHead("📊","TABLERO EJECUTIVO","🧠")}
+        <div class="small-muted" style="margin-top:6px">Lectura rápida: volumen → presión operativa → desempeño → riesgo → comunicación.</div>
+      </div>
+      <div style="text-align:right">
+        <span class="pill">Vista Administrador</span>
+        <div class="small-muted" style="margin-top:6px">Cálculo local (navegador).</div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="card kpi-card">
+        <div class="kpi-flag">📌</div>
+        <div class="kpi-title">Total de tickets</div>
+        <div class="kpi-big">${s.total}</div>
+        <div class="kpi-sub">${s.openCount} abiertos · ${s.closedCount} cerrados</div>
+        <div class="kpi-band"><i style="width:${bandPct(s.closedCount, Math.max(1,s.total))}%"></i></div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="kpi-flag">${riskFlag}</div>
+        <div class="kpi-title">Riesgo por vencimiento</div>
+        <div class="kpi-big">${d.pctOverdue}%</div>
+        <div class="kpi-sub">${d.overdue} vencidos · ${d.dueSoon} por vencer (1–7 días)</div>
+        <div class="kpi-band"><i style="width:${Math.min(100,d.pctOverdue)}%"></i></div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="kpi-flag">⏱️</div>
+        <div class="kpi-title">Tiempos</div>
+        <div class="kpi-big">${avgRes}</div>
+        <div class="kpi-sub">Resolución (prom.) · Abiertos: ${avgOpen}</div>
+        <div class="kpi-band"><i style="width:${bandPct((t.avgResolucion||0), 30)}%"></i></div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="kpi-flag">${msgFlag}</div>
+        <div class="kpi-title">Comunicación pendiente</div>
+        <div class="kpi-big">${(u.adminTotal+u.mesaTotal)||0}</div>
+        <div class="kpi-sub">${u.adminTotal} para Admin · ${u.mesaTotal} para Mesas</div>
+        <div class="kpi-band"><i style="width:${bandPct((u.adminTotal+u.mesaTotal)||0, 20)}%"></i></div>
+      </div>
+    </div>
+
+    <div class="split2">
+      <div class="card">
+        ${secHead("A","Backlog por estatus","🧭")}
+        <div class="mini">Embudo operativo: dónde se atoran los casos.</div>
+        <div class="stat-list">
+          ${Object.entries(st).map(([k,v])=>{
+            const nm = ({nuevo:"Nuevo",enProceso:"En proceso",enEspera:"En espera",canalizado:"Canalizado",resuelto:"Resuelto",cerrado:"Cerrado"})[k]||k;
+            return rowBar(nm, v, maxStatus || backlogTotal);
+          }).join("")}
+        </div>
+        <hr class="hr-soft">
+        <div class="mini">Mediana abiertos: <b style="color:var(--guinda)">${medOpen}</b> · Mediana resolución: <b style="color:var(--guinda)">${medRes}</b></div>
+      </div>
+
+      <div class="card">
+        ${secHead("B","Tendencia (últimas 8 semanas)","📈")}
+        <div class="mini">Tickets registrados por semana (señal de demanda ciudadana).</div>
+        <div class="spark">
+          ${trend.length ? trend.map(o=>`<i title="${esc(o.wk)}: ${o.c}"><b style="height:${Math.max(5, Math.round((o.c/maxTrend)*100))}%"></b></i>`).join("") : `<div class="empty" style="padding:16px"><div class="big" style="font-size:26px">📉</div><p>Sin datos suficientes</p></div>`}
+        </div>
+        ${trend.length ? `<div class="spark-lbl"><span>${esc(trend[0].wk)}</span><span>${esc(trend[trend.length-1].wk)}</span></div>` : ``}
+        <hr class="hr-soft">
+        <div class="badge-mini"><span class="dot-g"></span>Interpretación</div>
+        <div class="mini" style="margin-top:6px">Si la barra sube, sube la presión. Útil para justificar refuerzos o campañas preventivas.</div>
+      </div>
+    </div>
+
+    <div class="split2">
+      <div class="card">
+        ${secHead("C","Carga por Mesa (asignación)","👥")}
+        <div class="stat-list">
+          ${s.byMesa.length ? s.byMesa.map(([k,v])=>rowBar(k,v,maxMesa)).join("") : `<div class="empty"><div class="big">🧑‍💼</div><p>Sin asignaciones</p></div>`}
+        </div>
+        <hr class="hr-soft">
+        <div class="mini">Tip: si una mesa concentra >40% del total, hay riesgo de cuello de botella.</div>
+      </div>
+
+      <div class="card">
+        ${secHead("D","Programas (demanda)","📌")}
+        <div class="stat-list">
+          ${s.byPrograma.length ? s.byPrograma.map(([k,v])=>rowBar(k,v,maxPrograma)).join("") : `<div class="empty"><div class="big">📭</div><p>Sin datos</p></div>`}
+        </div>
+        <hr class="hr-soft">
+        <div class="mini">Sirve para decidir dónde poner brigadas, módulos o comunicación institucional.</div>
+      </div>
+    </div>
+
+    <div class="split2">
+      <div class="card">
+        ${secHead("E","Riesgo por área (vencidos)","🚨")}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <span class="badge-mini"><span class="dot-r"></span>${d.overdue} vencidos</span>
+          <span class="badge-mini"><span class="dot-y"></span>${d.dueSoon} por vencer</span>
+          <span class="badge-mini"><span class="dot-g"></span>${Math.max((d.totalWithDue||0) - (d.overdue||0), 0)} en tiempo</span>
+        </div>
+        <div class="stat-list">
+          ${d.overdueByArea.length ? d.overdueByArea.map(([k,v])=>rowBar(k,v,maxOverArea)).join("") : `<div class="empty"><div class="big">✅</div><p>Sin vencidos</p></div>`}
+        </div>
+        <hr class="hr-soft">
+        <div class="mini">“Vencidos” es riesgo reputacional: son promesas con fecha que ya pasó.</div>
+      </div>
+
+      <div class="card">
+        ${secHead("F","Índice por área (score)","🎯")}
+        <div class="mini">Score 0–100: mejor = menos vencidos y menos abiertos (aprox.).</div>
+        <div style="margin-top:8px">
+          ${(s.scoreByArea||[]).length ? s.scoreByArea.map(([area,score])=>`
+            <div class="score-row">
+              <div class="nm">${esc(area)}</div>
+              <div class="scorebar"><i style="width:${Math.max(0,Math.min(100,Math.round(score)))}%"></i></div>
+              <div class="sc">${Math.round(score)}</div>
+            </div>
+          `).join("") : `<div class="empty"><div class="big">🎯</div><p>Sin datos</p></div>`}
+        </div>
+        <hr class="hr-soft">
+        <div class="mini">Útil para priorizar reuniones de seguimiento con titulares.</div>
+      </div>
+    </div>
+
+    <div class="split2">
+      <div class="card">
+        ${secHead("G","Comunicación (no leídos)","🔔")}
+        <div class="mini">Evita “silencios administrativos”. Mensaje no leído = fricción + demora.</div>
+        <hr class="hr-soft">
+        <div class="badge-mini">Admin sin leer: <b style="margin-left:4px">${u.adminTotal||0}</b></div>
+        <div class="stat-list" style="margin-top:8px">
+          ${(u.adminByMesa||[]).length ? u.adminByMesa.map(([k,v])=>rowBar(k,v,(u.adminByMesa[0]||[0,1])[1])).join("") : `<div class="mini">Sin pendientes para Admin.</div>`}
+        </div>
+        <hr class="hr-soft">
+        <div class="badge-mini">Mesas sin leer: <b style="margin-left:4px">${u.mesaTotal||0}</b></div>
+        <div class="stat-list" style="margin-top:8px">
+          ${(u.mesaByMesa||[]).length ? u.mesaByMesa.map(([k,v])=>rowBar(k,v,(u.mesaByMesa[0]||[0,1])[1])).join("") : `<div class="mini">Sin pendientes para Mesas.</div>`}
+        </div>
+      </div>
+
+      <div class="card">
+        ${secHead("H","Temas emergentes (palabras)","🧩")}
+        <div class="mini">Top términos del “Resumen”. No es IA mágica; es termómetro.</div>
+        <div class="stat-list" style="margin-top:8px">
+          ${s.topWords.length ? s.topWords.map(([k,v])=>rowBar(k,v,(s.topWords[0]||[0,1])[1])).join("") : `<div class="empty"><div class="big">🧠</div><p>Sin texto suficiente</p></div>`}
+        </div>
+        <hr class="hr-soft">
+        <div class="mini">Tip: si un tema escala, puedes prevenir con campañas o atención focalizada.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      ${secHead("I","Tickets por área (volumen)","🏛️")}
+      <div class="stat-list">
+        ${s.byArea.length ? s.byArea.map(([k,v])=>rowBar(k,v,maxArea)).join("") : `<div class="empty"><div class="big">📭</div><p>Sin datos</p></div>`}
+      </div>
+    </div>
+
+    <div class="card">
+      ${secHead("J","Cumplimiento por fecha límite","📅")}
+      <div class="mini">Este bloque va al final: cierre con semáforo de promesas.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <span class="badge-mini"><span class="dot-g"></span>${d.pctOnTime||0}% en tiempo</span>
+        <span class="badge-mini"><span class="dot-r"></span>${d.pctOverdue||0}% vencido</span>
+        <span class="badge-mini"><span class="dot-y"></span>${d.dueToday||0} vencen hoy</span>
+        <span class="badge-mini"><span class="dot-y"></span>${d.dueSoon||0} vencen 1–7 días</span>
+        <span class="badge-mini">Sin fecha: <b style="margin-left:4px">${d.noDue||0}</b></span>
+      </div>
+      <hr class="hr-soft">
+      <div class="mini">Recomendación: a todo ticket “Canalizado/En proceso” ponle fecha límite para medir cumplimiento real.</div>
+    </div>
+  `;
+}
+
+function renderModal() {
+  const r=state.preview;
+  if(!r) return '<div class="modal-bg hidden"></div>';
+
+  ensureTicketFields(r);
+  const idx = state.previewIdx;
+  const t = state.ticketDraft || JSON.parse(JSON.stringify(r.ticket));
+
+  const canEditTicket = isAdmin();
+
+  const cats=[...(r.catUrb||[]),...(r.catLeg||[]),r.otraUrb,r.otraLeg].filter(Boolean).join(", ")||"—";
+
+  const rows=[
+    ["Nombre",r.nombre],
+    ["Programa",r.programa+(r.programaOtro?" – "+r.programaOtro:"")],
+    ["CURP",r.curp||"—"],
+    ["Domicilio",`${r.calle}, C.P. ${r.cp}, ${r.colonia}`],
+    ["Teléfono",r.telefono],
+    ["Categorías",cats],
+    ["Resumen",r.resumen],
+    ["Acción / Ruta",r.accion],
+    ["Antecedente",r.antecedente],
+    ["Enlace responsable",r.enlace],
+    ["Compromiso info.",r.compromiso],
+    ["WhatsApp",`${r.whatsapp||"—"} (${HORARIO_FIJO})`],
+    ["Compromiso ciudadano",r.compCiudadano],
+    ["Servidor público",r.servidor],
+  ];
+
+  const history = (ensureCommReadFields(r).ticket.history || []).slice();
+  const responses = (ensureCommReadFields(r).ticket.responses || []).slice();
+  const comms = [
+    ...history.map(h => ({
+      kind: 'admin',
+      ts: h.ts || new Date().toISOString(),
+      fecha: h.fecha || '',
+      hora: h.hora || '',
+      by: 'Administrador',
+      note: h.note || '',
+      meta: { status: h.status, priority: h.priority, area: h.area, assignedTo: h.assignedTo, dueDate: h.dueDate },
+      file: h.file || null,
+      readBy: h.readBy || {},
+      authorKey: h.authorKey || 'admin'
+    })),
+    ...responses.map(res => ({
+      kind: 'mesa',
+      ts: res.ts || new Date().toISOString(),
+      fecha: res.fecha || '',
+      hora: res.hora || '',
+      by: res.by || 'Mesa',
+      note: res.note || '',
+      file: res.file || null,
+      readBy: res.readBy || {},
+      authorKey: res.authorKey || inferMesaKeyFromBy(res.by) || 'mesa'
+    })),
+  ].sort((a,b)=> new Date(a.ts) - new Date(b.ts));
+
+  return `<div class="modal-bg" onclick="closePreview()"><div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div>
+        <span class="modal-folio">${esc(r.folio)}</span>
+        <span class="modal-date">${esc(r.fecha)} ${esc(r.hora)} · Mesa ${esc(r.mesa)}</span>
+      </div>
+      <div style="display:flex;gap:5px">
+        <button class="btn-print" onclick="doPrint(${idx})">🖨 Imprimir</button>
+        ${(() => {
+          try{
+            const ids = citizenIdsFromRecord(r);
+            const items = citizenHistoryByIds(ids, idx);
+            const total = (items.length + 1);
+            const pill = total>1 ? `<button class="btn-view" onclick="toggleCitizenHistory()" title="Ver historial de este ciudadano">📚 Historial (${total})</button>` : ``;
+            return pill;
+          }catch(e){ return ``; }
+        })()}
+        <button class="btn-view" onclick="closePreview()">✕</button>
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <div style="margin-bottom:14px">
+        ${rows.map(([l,v])=>`<div class="modal-row"><span class="modal-lbl">${esc(l)}:</span><span class="modal-val">${esc(v||"—")}</span></div>`).join("")}
+      </div>
+
+      ${true ? `
+<div class="card" style="margin:0">
+        <div style="font-weight:800;color:var(--guinda);margin-bottom:8px">💬 Historial de comunicación (Bitácora)</div>
+
+        ${comms.length===0
+          ? `<div style="font-size:11.5px;color:var(--gray)">Aún no hay mensajes. El Administrador puede registrar una nota y las Mesas pueden responder con evidencia.</div>`
+          : comms.map(m=>{
+              const isA = m.kind==='admin';
+              const bubbleBg = isA ? 'var(--guinda-xl)' : 'var(--paper)';
+              const bubbleBd = isA ? 'var(--border)' : 'var(--border)';
+              const align = isA ? 'flex-end' : 'flex-start';
+              const name = isA ? 'Administrador' : (m.by || 'Mesa');
+              const unreadPill = isMsgUnreadForViewer(m) ? `<span class="pill" style="margin-left:8px;background:#FFE9A8;border-color:#E9D58A">🔔 Nuevo</span>` : ``;
+              const meta = m.meta || {};
+              const metaLine = isA ? `
+                <div style="font-size:10px;color:var(--gray);margin-top:6px">
+                  <span class="pill">Estatus: ${esc(meta.status||"—")}</span>
+                  <span class="pill" style="margin-left:6px">Prioridad: ${esc(meta.priority||"—")}</span>
+                  ${meta.dueDate?`<span class="pill" style="margin-left:6px">Límite: ${esc(meta.dueDate)}</span>`:""}
+                  ${meta.assignedTo?`<span class="pill" style="margin-left:6px">Asignado: ${esc(meta.assignedTo)}</span>`:""}
+                </div>` : ``;
+              const f = m.file;
+              const fileLine = f ? `
+                <div style="margin-top:10px">
+                  <div style="font-size:10.5px;color:var(--gray);margin-bottom:6px">
+                    <span class="pill">📎 ${esc(f.name)}</span> <span class="small-muted">(${esc(fmtBytes(f.size))})</span>
+                  </div>
+                  <a class="btn-view" style="display:inline-block;text-decoration:none" href="${esc(f.dataUrl)}" download="${esc(f.name)}">⬇ Descargar archivo</a>
+                </div>` : ``;
+
+              return `
+                <div style="display:flex;justify-content:${align};margin-bottom:8px">
+                  <div style="max-width:88%;border:1px solid ${bubbleBd};border-radius:12px;padding:10px 12px;background:${bubbleBg}">
+                    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+                      <div style="font-size:11.5px;font-weight:900;color:var(--guinda)">${esc(name)}${unreadPill}</div>
+                      <div style="font-size:10.5px;color:var(--gray)">${esc(m.fecha||"")} ${esc(m.hora||"")}</div>
+                    </div>
+                    ${m.note ? `<div style="margin-top:6px;font-size:11.5px;color:var(--text);white-space:pre-wrap">${esc(m.note)}</div>` : ``}
+                    ${fileLine}
+                    ${metaLine}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+
+        ${isAdmin() ? `
+          <div style="border-top:1px dashed var(--border);padding-top:10px;margin-top:10px">
+            <div style="font-size:11px;color:var(--gray);margin-bottom:8px">
+              Envía un mensaje a la Mesa asignada (o deja una nota de coordinación). Quedará registrado en la Bitácora.
+            </div>
+
+            <label style="font-size:10.5px;font-weight:600;color:var(--guinda);text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:4px">Mensaje del Administrador</label>
+            <textarea id="adminMsgNote" class="ta" rows="2" placeholder="Ej. Favor de programar visita, compartir evidencia, coordinar con área, etc."></textarea>
+
+            <label style="font-size:10.5px;font-weight:600;color:var(--guinda);text-transform:uppercase;letter-spacing:.4px;display:block;margin:10px 0 4px">Adjuntar archivo (opcional)</label>
+            <input id="adminMsgFile" class="inp" type="file" />
+
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+              <button class="btn-save" style="padding:10px;border-radius:8px" onclick="ticketAdminMessage()">📨 Enviar a Mesa</button>
+              <div style="font-size:10.5px;color:var(--gray);align-self:center">Sugerencia: PDF o foto. Máx. ~3.5 MB.</div>
+            </div>
+          </div>
+        ` : isMesa() ? `
+          <div style="border-top:1px dashed var(--border);padding-top:10px;margin-top:10px">
+            <div style="font-size:11px;color:var(--gray);margin-bottom:8px">
+              Envía tu actualización. El Administrador revisa la evidencia y actualiza el estatus.
+            </div>
+
+            <label style="font-size:10.5px;font-weight:600;color:var(--guinda);text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:4px">Mensaje / Proceso</label>
+            <textarea id="respNote" class="ta" rows="2" placeholder="Ej. Se realizó visita, se integró expediente, se canalizó con oficio, etc."></textarea>
+
+            <label style="font-size:10.5px;font-weight:600;color:var(--guinda);text-transform:uppercase;letter-spacing:.4px;display:block;margin:10px 0 4px">Adjuntar archivo (opcional)</label>
+            <input id="respFile" class="inp" type="file" />
+
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+              <button class="btn-save" style="padding:10px;border-radius:8px" onclick="ticketAddResponse()">📤 Enviar mensaje</button>
+              <div style="font-size:10.5px;color:var(--gray);align-self:center">Sugerencia: PDF o foto. Máx. ~3.5 MB.</div>
+            </div>
+          </div>
+        ` : `
+          <div style="font-size:10.5px;color:var(--gray);margin-top:10px">
+            Nota: Las Mesas y el Administrador pueden comunicarse aquí. El historial queda dentro del Ticket de Seguimiento.
+          </div>
+        `}      </div>
+      ` : ``}
+    </div>
+  
+      ${(() => {
+          try{
+            const r = state.preview || null;
+            if(!r) return '';
+            const ids = citizenIdsFromRecord(r);
+            const items = citizenHistoryByIds(ids, state.previewIdx);
+            if(!items.length) return '';
+            return `
+              <div class="card" style="margin-top:12px;border-left:4px solid var(--gold);background:var(--paper)">
+                <div style="font-weight:900;color:var(--guinda);margin-bottom:6px">📚 Historial del ciudadano</div>
+                <div class="small-muted">Registros previos detectados: <b style="color:var(--guinda)">${items.length}</b></div>
+                <div style="margin-top:10px">${renderCitizenHistoryHTML(items)}</div>
+              </div>
+            `;
+          }catch(e){ return ''; }
+      })()}
+
+</div></div>`;
+}
+
+// ═══ Export modal ═══
+function renderExportModal() {
+  if(!state.showExport) return '';
+  return `<div class="modal-bg" onclick="closeExport()"><div class="modal" style="max-width:520px" onclick="event.stopPropagation()">
+    <div class="modal-head"><span style="font-weight:700;color:var(--guinda)">📤 Exportar Datos</span><button class="btn-view" onclick="closeExport()">✕</button></div>
+    <div class="export-content"><div class="export-info"><b>${state.records.length}</b> casos registrados en Mesa ${state.mesa}.</div>
+    <div class="export-btns">
+      <button class="btn-export" onclick="exportCSV()"><span class="ico">📊</span><span class="lbl">CSV / Excel</span><span class="desc">Abrir en Excel o Sheets</span></button>
+      <button class="btn-export" onclick="exportJSON()"><span class="ico">📋</span><span class="lbl">JSON</span><span class="desc">Respaldo completo</span></button>
+      <button class="btn-export" onclick="exportAllPDF()"><span class="ico">🖨</span><span class="lbl">Imprimir todo</span><span class="desc">Todas las cédulas</span></button>
+    </div></div></div></div>`;
+}
+
+// =========================
+// Acciones UI
+// =========================
+
+// ═══ EDICIÓN / ELIMINACIÓN DE REGISTROS ═══
+function cancelEdit(){
+  state.editingIdx = null;
+  state.form = blankForm();
+  state.saving = false;
+  toast("Edición cancelada", "ok");
+  render();
+}
+
+function editRecord(idx){
+  if(!isAdmin()){toast("Solo el Administrador puede editar", true); return;}
+
+  if(idx===undefined || idx===null) return;
+  const r = state.records[idx];
+  if(!r){ toast("Registro no encontrado", "err"); return; }
+
+  // Asegura campos de ticket/bitácora para no perderlos
+  ensureTicketFields(r);
+
+  // Carga el registro al formulario (clon superficial + clonar arrays)
+  const f = blankForm();
+  Object.keys(f).forEach(k=>{
+    if(k in r){
+      if(Array.isArray(r[k])) f[k] = [...r[k]];
+      else f[k] = r[k];
+    }
+  });
+
+  // Precarga campos del ticket (anidados)
+  f.ticketStatus = (r.ticket && r.ticket.status) ? r.ticket.status : "Nuevo";
+  f.ticketPriority = (r.ticket && r.ticket.priority) ? r.ticket.priority : "Media";
+  f.ticketArea = (r.ticket && r.ticket.area) ? r.ticket.area : "";
+  f.ticketDueDate = (r.ticket && r.ticket.dueDate) ? r.ticket.dueDate : "";
+
+  state.form = f;
+  state.editingIdx = idx;
+  state.view = "form";
+
+  // Autocomplete colonia: precarga query con colonia actual
+  if(state.form.colonia){
+    state.coloniaAC.q = String(state.form.colonia);
+    state.coloniaAC.open = false;
+    state.coloniaAC.hi = -1;
+  }
+
+  closePreview();
+  toast(`Editando ${r.folio}`, "ok");
+  render();
+
+  // Scroll suave al inicio (por si estaba en la lista)
+  try{ window.scrollTo({ top: 0, behavior: "smooth" }); }catch(e){}
+}
+
+function deleteRecord(idx){
+  if(!isAdmin()){toast("Solo el Administrador puede eliminar", true); return;}
+
+  const r = state.records[idx];
+  if(!r){ toast("Registro no encontrado", "err"); return; }
+
+  const ok = confirm(`¿Eliminar el registro ${r.folio} de ${r.nombre}?\n\nEsta acción no se puede deshacer.`);
+  if(!ok) return;
+
+  // Si estás editando este registro, cancela edición
+  if(state.editingIdx===idx) state.editingIdx = null;
+
+  // Si el preview apunta a este registro, cierra
+  if(state.previewIdx===idx) closePreview();
+
+  state.records.splice(idx, 1);
+  saveData();
+  render();
+  toast("Registro eliminado ✓", "ok");
+}
+
+function selectRole(r){
+  state.role = r;
+  state.authOk = false;
+  if(r==="admin"){
+    state.mesa = "ADMIN";
+  } else {
+    state.mesa = "";
+  }
+  render();
+}
+function selectMesa(n){ state.mesa = String(n); render(); }
+
+function startSystem(){
+  if(state.role==="admin"){
+    if((state.adminPinInput||"").trim() !== ADMIN_PIN){
+      toast("PIN incorrecto", true);
+      state.authOk = false;
+      saveData(); render();
+      return;
+    }
+    state.authOk = true;
+    state.view = "records";
+    saveData(); render();
+    return;
+  }
+  if(state.role==="mesa"){
+    if(!state.mesa) return;
+    state.authOk = true;
+    state.view = "records";
+    saveData(); render();
+    return;
+  }
+}
+
+function go(v){
+  // bloqueo: perfiles de mesa no ven estadísticas ni captura
+  if(!isAdmin()){
+    if(v==="stats"){ toast("Solo el Administrador puede ver estadísticas", true); return; }
+    if(v==="form"){ toast("Solo el Administrador puede registrar nuevos casos", true); return; }
+  }
+  state.view = v;
+  state.navOpen = false;
+  render();
+}
+
+
+function toggleNav(){
+  state.navOpen = !state.navOpen;
+  render();
+}
+function closeNav(){
+  state.navOpen = false;
+}
+function changeMesa(){
+  state.mesa = "";
+  state.role = "";
+  state.authOk = false;
+  state.adminPinInput = "";
+  state.view = "setup";
+  saveData();
+  render();
+}
+function onlyDigits(s){ return String(s||"").replace(/\D+/g,""); }
+function normCurp(s){ return String(s||"").toUpperCase().replace(/\s+/g,"").replace(/[^A-Z0-9]/g,""); }
+function setField(key,val){
+  // Normaliza y limita campos sensibles
+  if(key==="curp"){
+    val = normCurp(val).slice(0,18);
+  }
+  if(key==="telefono" || key==="whatsapp"){
+    val = onlyDigits(val).slice(0,10);
+  }
+  state.form[key]=val;
+
+  // Refresca aviso de duplicados cuando cambian llaves (sin re-render completo para no perder foco)
+  if(key==="nombre" || key==="curp" || key==="telefono"){
+    refreshDupInfo();
+    updateDupBanner();
+  }
+}
+function setProg(val){state.form.programa=val;if(val!=="Otro")state.form.programaOtro="";render();}
+function toggleCat(key,item){const a=state.form[key],i=a.indexOf(item);if(i>=0)a.splice(i,1);else a.push(item);render();}
+function togglePriv(){state.form.aceptaPriv=!state.form.aceptaPriv;render();}
+function clearForm(){state.form=blankForm();state.coloniaAC.open=false;state.coloniaAC.hi=-1;render();}
+
+function openPreview(idx){
+  state.previewIdx = idx;
+  state.preview = ensureCommReadFields(state.records[idx]);
+
+  try{
+    const r = state.preview;
+    if(r){
+      r.citizenKey = citizenKeyFromRecord(r);
+      const items = citizenHistoryByIds(citizenIdsFromRecord(r), state.previewIdx);
+      r.citizenCount = (items.length + 1);
+    }
+  }catch(e){}
+
+  // al abrir, marcar como leídos los mensajes pendientes para este perfil
+  const changed = markTicketMessagesRead(state.records[idx]);
+  if(changed) saveData();
+  state.ticketDraft = JSON.parse(JSON.stringify(state.preview.ticket));
+  state.followNote = "";
+  state.showCitizenHistory=false;
+  render();
+}
+
+function openPreviewHistory(idx){
+  // Abre el registro y muestra de inmediato el historial del ciudadano
+  openPreview(idx);
+  state.showCitizenHistory = true;
+  render();
+}
+
+function closePreview(){
+  state.preview=null;
+  state.previewIdx=-1;
+  state.ticketDraft=null;
+  state.followNote="";
+  render();
+}
+function showExport(){ if(!isAdmin()){toast("Solo el Administrador puede exportar", true); return;} state.showExport=true;render(); }
+function closeExport(){state.showExport=false;render();}
+
+function toggleCitizenHistory(){
+  if(!state.preview) return;
+  state.showCitizenHistory = !state.showCitizenHistory;
+  render();
+}
+
+// =========================
+// Guardar cédula (crea ticket inicial + bitácora)
+// =========================
+function handleSave(){
+  if(state.saving) return;
+
+  // Identidad del ciudadano + historial previo
+  const cKey = citizenKeyFromFields(state.form.nombre, state.form.curp, state.form.telefono);
+  const priorItems = citizenHistoryByIds(citizenIdsFromRecord({nombre: state.form.nombre, curp: state.form.curp, telefono: state.form.telefono}), state.editingIdx);
+  const priorCount = priorItems.length; // registros previos existentes
+
+
+  // Aviso de duplicados (no bloquea guardado; sólo alerta y muestra contador)
+  const dup = refreshDupInfo();
+  if(state.editingIdx===null && dup && dup.count){
+    toast(`⚠️ Aviso: este ciudadano ya tiene ${dup.count} registro(s) previo(s)`, "err");
+  }
+
+  if(!isAdmin()){toast("Solo el Administrador puede registrar o editar", true); return;}
+  if(!state.form.nombre.trim()){toast("El nombre es obligatorio","err");return;}
+  if(!state.form.programa){toast("Selecciona un programa","err");return;}
+
+  // Validaciones: CURP (18) y teléfonos (10)
+  const curp = normCurp(state.form.curp||"");
+  const tel  = onlyDigits(state.form.telefono||"");
+  const wa   = onlyDigits(state.form.whatsapp||"");
+
+  // CURP: si se captura, debe ser exactamente 18 caracteres (A-Z / 0-9)
+  if(curp && !/^[A-Z0-9]{18}$/.test(curp)){
+    toast("CURP inválida: deben ser 18 caracteres (sin espacios)","err");
+    return;
+  }
+  // Teléfono: obligatorio, 10 dígitos
+  if(!/^\d{10}$/.test(tel)){
+    toast("Teléfono inválido: deben ser 10 dígitos numéricos","err");
+    return;
+  }
+  // WhatsApp: obligatorio, 10 dígitos
+  if(!/^\d{10}$/.test(wa)){
+    toast("WhatsApp inválido: deben ser 10 dígitos numéricos","err");
+    return;
+  }
+
+  // Fuerza normalización final en el estado
+  state.form.curp = curp;
+  state.form.telefono = tel;
+  state.form.whatsapp = wa;
+
+  state.saving=true;render();
+
+  // ── MODO EDICIÓN ──
+  if(state.editingIdx!==null && state.records[state.editingIdx]){
+    const prev = state.records[state.editingIdx];
+    const keep = {
+      folio: prev.folio, fecha: prev.fecha, hora: prev.hora, mesa: prev.mesa,
+      horario: prev.horario, id: prev.id, timestamp: prev.timestamp, ticket: prev.ticket
+    };
+    const updated = {
+      ...prev,
+      ...state.form,
+      ...keep,
+      updatedAt: new Date().toISOString(),
+    };
+    updated.assignedMesa = String(state.form.assignedMesa||"").trim() || String(prev.assignedMesa||"").trim() || String(prev.mesa||"").trim();
+    ensureTicketFields(updated);
+    // Actualiza campos del ticket desde el formulario (sin perder la bitácora)
+    updated.ticket.status = (state.form.ticketStatus||updated.ticket.status||"Nuevo");
+    updated.ticket.priority = (state.form.ticketPriority||updated.ticket.priority||"Media");
+    updated.ticket.area = (state.form.ticketArea||updated.ticket.area||"");
+    updated.ticket.dueDate = (state.form.ticketDueDate||updated.ticket.dueDate||"");
+    if(updated.assignedMesa) updated.ticket.assignedTo = mesaLabel(updated.assignedMesa);
+    state.records[state.editingIdx] = updated;
+    state.lastSaved = updated;
+    state.editingIdx = null;
+    state.form = blankForm();
+    state.saving=false;
+    updated.citizenKey = cKey || updated.citizenKey || '';
+    updated.citizenCount = (priorCount+1);
+    saveData();render();
+    toast(`Registro actualizado ✓`);
+    return;
+  }
+
+  // ── NUEVO REGISTRO ──
+  const folio=makeFolio(String(state.form.assignedMesa||"1"), state.nextSeq);
+  const record={...state.form,folio,fecha:dateNow(),hora:timeNow(),mesa:state.mesa,horario:HORARIO_FIJO,id:Date.now(),timestamp:new Date().toISOString()};
+  // Asignación
+  record.assignedMesa = String(state.form.assignedMesa||"").trim() || String(state.mesa||"").trim();
+  // Ticket fields (creación por Administrador)
+  ensureTicketFields(record);
+  record.ticket.status = (state.form.ticketStatus||"Nuevo");
+  record.ticket.priority = (state.form.ticketPriority||"Media");
+  record.ticket.area = (state.form.ticketArea||"");
+  record.ticket.dueDate = (state.form.ticketDueDate||"");
+  if(record.assignedMesa){
+    record.ticket.assignedTo = mesaLabel(record.assignedMesa);
+  }
+
+  state.records.unshift(record);
+  state.nextSeq++;
+  state.lastSaved=record;
+  state.form=blankForm();
+  state.saving=false;
+  record.citizenKey = cKey || record.citizenKey || '';
+  record.citizenCount = (priorCount+1);
+  saveData();render();
+  toast(`Cédula ${folio} guardada ✓`);
+  setTimeout(()=>doPrintRecord(record),300);
+}
+
+// =========================
+// Ticket: edición / asignación por catálogo / bitácora
+// =========================
+function ticketSet(key,val){
+  if(!state.ticketDraft) return;
+  state.ticketDraft[key] = val;
+}
+
+function ticketSelectArea(areaName){
+  if(!state.ticketDraft) return;
+  const areaObj = AREAS_MUNICIPALES.find(a => a.area === areaName);
+  state.ticketDraft.area = areaName || "";
+  if(areaObj){
+    // auto-asigna titular
+    state.ticketDraft.assignedTo = areaObj.titular || state.ticketDraft.assignedTo || "";
+  }
+  render();
+}
+
+
+function ticketAssignMesa(m){
+  if(!isAdmin()){ toast("Solo el Administrador puede reasignar", true); return; }
+  const mm = String(m||"").trim();
+  if(state.previewIdx < 0) return;
+  const r = ensureTicketFields(state.records[state.previewIdx]);
+  r.assignedMesa = mm;
+  // refleja también en el campo asignado a (texto)
+  if(state.ticketDraft){
+    state.ticketDraft.assignedTo = mm ? mesaLabel(mm) : (state.ticketDraft.assignedTo||"");
+  } else {
+    r.ticket.assignedTo = mm ? mesaLabel(mm) : (r.ticket.assignedTo||"");
+  }
+  saveData();
+  toast("Asignación actualizada ✓");
+  state.preview = r;
+  render();
+}
+
+function ticketReset(){
+  if(!state.preview) return;
+  state.ticketDraft = JSON.parse(JSON.stringify(state.preview.ticket));
+  state.followNote="";
+  render();
+}
+
+function ticketSave(){
+  if(!isAdmin()){toast("Solo el Administrador puede modificar tickets", true); return;}
+  if(state.previewIdx < 0) return;
+
+  const r = ensureTicketFields(state.records[state.previewIdx]);
+
+  // aplica cambios del draft
+  r.ticket = { ...r.ticket, ...state.ticketDraft };
+  // si el Administrador eligió una mesa en "Asignación a Mesa", r.assignedMesa ya se actualizó con ticketAssignMesa()
+  if(r.assignedMesa){
+    r.ticket.assignedTo = mesaLabel(r.assignedMesa);
+  }
+
+  const note = (state.followNote||"").trim();
+  if(note){
+    r.ticket.history.push({
+      ts: new Date().toISOString(),
+      fecha: dateNow(),
+      hora: timeNow(),
+      user: r.servidor || "—",
+      note,
+      status: r.ticket.status,
+      priority: r.ticket.priority,
+      area: r.ticket.area,
+      assignedTo: r.ticket.assignedTo,
+      dueDate: r.ticket.dueDate || ""
+    });
+  }
+
+  saveData();
+  toast("Ticket actualizado ✓");
+  state.preview = r;
+  state.ticketDraft = JSON.parse(JSON.stringify(r.ticket));
+  state.followNote = "";
+  render();
+}
+
+
+// =========================
+// RESPUESTAS DE MESAS (evidencia / documentos)
+// =========================
+function fmtBytes(n){
+  n = Number(n||0);
+  if(!n) return "0 B";
+  const units=["B","KB","MB","GB"];
+  let i=0;
+  while(n>=1024 && i<units.length-1){ n/=1024; i++; }
+  return `${n.toFixed(i===0?0:1)} ${units[i]}`;
+}
+function fileToDataURL(file){
+  return new Promise((resolve,reject)=>{
+    const fr = new FileReader();
+    fr.onload = () => resolve(fr.result);
+    fr.onerror = () => reject(new Error("No se pudo leer el archivo"));
+    fr.readAsDataURL(file);
+  });
+}
+
+async function ticketAddResponse(){
+  if(state.previewIdx < 0) return;
+  const r = ensureTicketFields(state.records[state.previewIdx]);
+
+  // Solo mesas pueden "responder". (Admin ya puede editar ticket y anexar seguimiento)
+  if(!isMesa()){
+    toast("Esta acción está disponible para perfiles de Mesa", "err");
+    return;
+  }
+
+  const noteEl = document.getElementById("respNote");
+  const fileEl = document.getElementById("respFile");
+  const note = (noteEl ? noteEl.value : "").trim();
+  const file = (fileEl && fileEl.files && fileEl.files[0]) ? fileEl.files[0] : null;
+
+  if(!note && !file){
+    toast("Agrega una nota o adjunta un archivo", "err");
+    return;
+  }
+
+  // Límite razonable (localStorage): ~3.5MB para no reventar el navegador
+  const MAX = 3.5 * 1024 * 1024;
+  if(file && file.size > MAX){
+    toast("Archivo demasiado grande (máx. ~3.5 MB)", "err");
+    return;
+  }
+
+  let fileObj = null;
+  if(file){
+    try{
+      const dataUrl = await fileToDataURL(file);
+      fileObj = { name: file.name, type: file.type || "application/octet-stream", size: file.size, dataUrl };
+    }catch(e){
+      toast("No se pudo adjuntar el archivo", "err");
+      return;
+    }
+  }
+
+  r.ticket.responses = Array.isArray(r.ticket.responses) ? r.ticket.responses : [];
+  const ts = new Date().toISOString();
+  const ak = viewerKey();
+  r.ticket.responses.push({
+    ts,
+    fecha: dateNow(),
+    hora: timeNow(),
+    by: mesaLabel(state.mesa),
+    authorKey: ak,
+    readBy: { [ak]: ts },
+    note: note || "",
+    authorKey: ak,
+    readBy: { [ak]: ts },
+    file: fileObj
+  });
+
+  // Limpia inputs
+  if(noteEl) noteEl.value = "";
+  if(fileEl) fileEl.value = "";
+
+  saveData();
+  toast("Respuesta enviada ✓");
+
+  // refresca modal/estado
+  state.preview = r;
+  render();
+}
+
+async function ticketAdminMessage(){
+  if(state.previewIdx < 0) return;
+  const r = ensureTicketFields(state.records[state.previewIdx]);
+
+  if(!isAdmin()){
+    toast("Esta acción está disponible solo para el Administrador", "err");
+    return;
+  }
+
+  const noteEl = document.getElementById("adminMsgNote");
+  const fileEl = document.getElementById("adminMsgFile");
+  const note = (noteEl ? noteEl.value : "").trim();
+  const file = (fileEl && fileEl.files && fileEl.files[0]) ? fileEl.files[0] : null;
+
+  if(!note && !file){
+    toast("Agrega un mensaje o adjunta un archivo", "err");
+    return;
+  }
+
+  const MAX = 3.5 * 1024 * 1024;
+  if(file && file.size > MAX){
+    toast("Archivo demasiado grande (máx. ~3.5 MB)", "err");
+    return;
+  }
+
+  let fileObj = null;
+  if(file){
+    try{
+      const dataUrl = await fileToDataURL(file);
+      fileObj = { name: file.name, type: file.type || "application/octet-stream", size: file.size, dataUrl };
+    }catch(e){
+      toast("No se pudo adjuntar el archivo", "err");
+      return;
+    }
+  }
+
+  // Guardamos en history para que lo vea la Mesa (se renderiza como "admin" en la Bitácora)
+  r.ticket.history = Array.isArray(r.ticket.history) ? r.ticket.history : [];
+  const ts = new Date().toISOString();
+  const ak = viewerKey();
+  r.ticket.history.push({
+    ts,
+    fecha: dateNow(),
+    hora: timeNow(),
+    note: note || "",
+    status: r.ticket.status || "—",
+    priority: r.ticket.priority || "—",
+    area: r.ticket.area || "",
+    assignedTo: r.ticket.assignedTo || "",
+    dueDate: r.ticket.dueDate || "",
+    file: fileObj
+  });
+
+  if(noteEl) noteEl.value = "";
+  if(fileEl) fileEl.value = "";
+
+  saveData();
+  toast("Mensaje enviado ✓");
+  state.preview = r;
+  render();
+}
+
+// =========================
+// PRINT
+// =========================
+function doPrint(idx){doPrintRecord(state.records[idx]);}
+function doPrintRecord(r0){
+  const r = ensureTicketFields(r0);
+  const t = r.ticket;
+
+  const cats=[...(r.catUrb||[]),...(r.catLeg||[])];if(r.otraUrb)cats.push(r.otraUrb);if(r.otraLeg)cats.push(r.otraLeg);
+  const allCats=[...CATS_URB,...CATS_LEG];
+
+  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${r.folio}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',Arial,sans-serif;color:#333;padding:18px 32px;font-size:11px;line-height:1.35}
+.hd{text-align:center;border-bottom:3px solid #7B1E3B;padding-bottom:8px;margin-bottom:10px}
+.hd h1{font-size:15px;color:#7B1E3B}.hd h2{font-size:11.5px;color:#A03055;font-weight:400}.hd h3{font-size:9.5px;color:#888;font-style:italic;font-weight:400}
+.ttl{text-align:center;font-size:13.5px;color:#7B1E3B;font-weight:700;margin:10px 0 3px}.sub{text-align:center;font-size:12px;color:#A03055;margin-bottom:8px}
+.meta{display:flex;gap:14px;margin-bottom:8px;flex-wrap:wrap}.meta span{background:#F9F0F3;padding:2px 8px;border-radius:3px;font-size:10.5px;border:1px solid #F2E0E7}.meta b{color:#7B1E3B}
+.sec{background:#7B1E3B;color:#fff;padding:3px 10px;font-size:10.5px;font-weight:700;margin:8px 0 5px;border-left:4px solid #C9A227}
+table{width:100%;border-collapse:collapse;margin-bottom:5px}td{padding:3px 7px;border:1px solid #D4B8C2;font-size:10.5px}td.l{background:#F2E0E7;font-weight:700;color:#7B1E3B;width:140px}
+.ck{columns:2;column-gap:14px;margin-bottom:5px}.ck div{break-inside:avoid;padding:1.5px 0;font-size:10.5px}.ck .on{font-weight:700;color:#7B1E3B}
+.res{border:1px solid #D4B8C2;padding:6px;min-height:48px;margin-bottom:5px;white-space:pre-wrap;font-size:10.5px}
+.db{border:1px solid #D4B8C2;margin-bottom:5px}.dh{background:#F9F0F3;padding:3px 8px;border-bottom:1px solid #D4B8C2;font-size:10.5px}.dh b{color:#C9A227;margin-right:3px}.dh span{color:#7B1E3B;font-weight:700}.dd{padding:5px 8px;min-height:28px;white-space:pre-wrap;font-size:10.5px}
+.nota{background:#FFF8E1;border:1px solid #C9A227;border-left:4px solid #C9A227;padding:6px;margin:8px 0;font-size:9.5px}.nota b{color:#7B1E3B}
+.fir{display:flex;justify-content:space-between;margin-top:36px;gap:36px}.fb{flex:1;text-align:center;padding-top:36px;border-top:1px solid #7B1E3B}.fb p{font-size:9.5px;color:#7B1E3B;font-weight:700;margin-top:3px}
+.sl{text-align:right;margin-top:8px;font-size:9.5px;color:#888}
+.pv{border-top:2px solid #7B1E3B;margin-top:12px;padding-top:6px;font-size:8.5px;color:#888;text-align:justify}.pv b{color:#7B1E3B;display:block;text-align:center;margin-bottom:3px}
+@media print{body{padding:10px 20px}@page{margin:0.8cm}}
+</style></head><body>
+<div class="hd"><h1>H. AYUNTAMIENTO DE COATZACOALCOS, VERACRUZ</h1><h2>Administración 2026 – 2029</h2><h3>Coordinación de Atención Ciudadana y Asuntos Especiales</h3></div>
+<div class="ttl">CÉDULA DE SOLICITUD CIUDADANA</div><div class="sub">Y DETERMINACIÓN DE ATENCIÓN INMEDIATA</div>
+<div class="meta">
+  <span><b>Folio:</b> ${r.folio}</span>
+  <span><b>Fecha:</b> ${r.fecha}</span>
+  <span><b>Hora:</b> ${r.hora}</span>
+  <span><b>Programa:</b> ${r.programa}${r.programaOtro?" – "+r.programaOtro:""}</span>
+  <span><b>Mesa:</b> ${r.mesa}</span>
+  <span><b>Ticket:</b> ${t.status} · ${t.priority}</span>
+</div>
+
+<div class="sec">I. DATOS GENERALES DEL SOLICITANTE</div>
+<table><tr><td class="l">Nombre:</td><td colspan="3">${r.nombre}</td></tr><tr><td class="l">CURP:</td><td colspan="3">${r.curp||"—"}</td></tr><tr><td class="l">Domicilio:</td><td>${r.calle}</td><td class="l">C.P.:</td><td>${r.cp}</td></tr><tr><td class="l">Colonia:</td><td>${r.colonia}</td><td class="l">Teléfono:</td><td>${r.telefono}</td></tr></table>
+
+<div class="sec">II. CATEGORIZACIÓN DEL ASUNTO</div>
+<div class="ck">${allCats.map(c=>`<div class="${cats.includes(c)?'on':''}">${cats.includes(c)?'☑':'☐'} ${c}</div>`).join("")}</div>
+
+<div class="sec">III. BREVE RESUMEN</div><div class="res">${r.resumen}</div>
+
+<div class="sec">IV. DETERMINACIÓN DE ATENCIÓN INMEDIATA</div>
+<p style="font-size:9.5px;font-style:italic;color:#888;margin-bottom:5px">Con fundamento en el artículo 36, fracción XIX de la Ley Orgánica del Municipio Libre de Veracruz:</p>
+<div class="db"><div class="dh"><b>1.</b><span>Acción sugerida / Ruta de atención</span></div><div class="dd">${r.accion||" "}</div></div>
+<div class="db"><div class="dh"><b>2.</b><span>Antecedente en el Ayuntamiento</span></div><div class="dd">${r.antecedente||" "}</div></div>
+<div class="db"><div class="dh"><b>3.</b><span>Unidad Administrativa o Enlace Responsable</span></div><div class="dd">${r.enlace||" "}</div></div>
+<div class="db"><div class="dh"><b>4.</b><span>Compromiso de Información Permanente</span></div><div class="dd">${r.compromiso||" "}</div></div>
+<div class="db"><div class="dh"><b>5.</b><span>Canal de Consulta Directa</span></div><div class="dd">WhatsApp: ${r.whatsapp||"___"} | Horario de atención para seguimiento: ${HORARIO_FIJO}</div></div>
+<div class="db"><div class="dh"><b>6.</b><span>Compromiso Ciudadano</span></div><div class="dd">${r.compCiudadano||" "}</div></div>
+
+<div class="nota"><b>NOTA IMPORTANTE:</b> La presente cédula constituye un acuse de ruta de atención y no representa compromiso de resolución definitiva sobre asuntos que dependan de autoridades jurisdiccionales, estatales o federales. El Ayuntamiento se compromete únicamente a gestionar, canalizar y dar seguimiento en el ámbito de sus atribuciones legales.</div>
+
+<div class="sec">V. FIRMAS</div>
+<div class="fir"><div class="fb"><p>Nombre y firma del solicitante</p></div><div class="fb"><p>Nombre, cargo y firma del servidor<br>público que atiende</p><p style="font-weight:400;font-size:8.5px">${r.servidor||""}</p></div></div>
+<div class="sl">Sello del Ayuntamiento: ___________________</div>
+
+<div class="pv"><b>AVISO DE PRIVACIDAD SIMPLIFICADO</b>El H. Ayuntamiento de Coatzacoalcos, Veracruz, es responsable del tratamiento de los datos personales recabados. Serán utilizados exclusivamente para gestión, canalización y seguimiento de su solicitud, conforme a la Ley de Protección de Datos Personales en Posesión de Sujetos Obligados para el Estado de Veracruz. No serán transferidos a terceros sin consentimiento, salvo excepciones de ley. Puede ejercer sus derechos ARCO ante la Unidad de Transparencia.</div>
+</body></html>`;
+
+  const w=window.open("","_blank","width=800,height=1000");
+  if(w){w.document.write(html);w.document.close();setTimeout(()=>w.print(),400);}
+}
+
+// =========================
+// EXPORT
+// =========================
+function exportCSV(){
+  if(state.records.length===0){toast("No hay registros","err");return;}
+
+  const h=[
+    "folio","fecha","hora","mesa","programa","programaOtro","nombre","curp","calle","cp","colonia","telefono",
+    "catUrb","catLeg","otraUrb","otraLeg","resumen","accion","antecedente","enlace","compromiso","whatsapp","horario",
+    "compCiudadano","servidor","aceptaPriv","timestamp",
+    "ticket_status","ticket_priority","ticket_area","ticket_assignedTo","ticket_dueDate","ticket_history_json"
+  ];
+
+  const rows=[h.join(",")];
+  state.records.forEach(r0=>{
+    const r=ensureTicketFields(r0);
+    const t=r.ticket;
+
+    rows.push(h.map(k=>{
+      let v="";
+      if(k==="ticket_status") v=t.status;
+      else if(k==="ticket_priority") v=t.priority;
+      else if(k==="ticket_area") v=t.area;
+      else if(k==="ticket_assignedTo") v=t.assignedTo;
+      else if(k==="ticket_dueDate") v=t.dueDate;
+      else if(k==="ticket_history_json") v=JSON.stringify(t.history||[]);
+      else {
+        v=r[k];
+        if(Array.isArray(v)) v=v.join(" | ");
+      }
+      v=String(v||"").replace(/"/g,'""');
+      return `"${v}"`;
+    }).join(","));
+  });
+
+  dl("cedulas_coatzacoalcos.csv",rows.join("\n"),"text/csv;charset=utf-8");
+  closeExport();toast("CSV exportado ✓");
+}
+function exportJSON(){
+  if(state.records.length===0){toast("No hay registros","err");return;}
+  dl("cedulas_coatzacoalcos.json",JSON.stringify(state.records,null,2),"application/json");
+  closeExport();toast("JSON exportado ✓");
+}
+function exportAllPDF(){
+  if(state.records.length===0){toast("No hay registros","err");return;}
+  state.records.forEach((r,i)=>setTimeout(()=>doPrintRecord(r),i*600));
+  closeExport();toast(`Imprimiendo ${state.records.length} cédulas...`);
+}
+function dl(name,content,type){
+  const b=new Blob(["\uFEFF"+content],{type});
+  const u=URL.createObjectURL(b);
+  const a=document.createElement("a");
+  a.href=u; a.download=name; a.click();
+  URL.revokeObjectURL(u);
+}
+
+// =========================
+// INIT
+// =========================
+loadData();
+render();
+</script>
+</body>
+</html>
